@@ -89,12 +89,37 @@ def snap(point: Point, grid: float) -> Point:
     return (round(point[0] / grid) * grid, round(point[1] / grid) * grid)
 
 
+def regularize(points: list[Point], tolerance: float) -> list[Point]:
+    """把接近水平/垂直的线段拉正，包括闭合段。"""
+    if len(points) < 3:
+        return points
+    result = [points[0]]
+    for point in points[1:]:
+        prev = result[-1]
+        dx, dy = point[0] - prev[0], point[1] - prev[1]
+        if abs(dy) <= tolerance and abs(dx) > tolerance:
+            point = (point[0], prev[1])
+        elif abs(dx) <= tolerance and abs(dy) > tolerance:
+            point = (prev[0], point[1])
+        result.append(point)
+
+    first, last = result[0], result[-1]
+    dx, dy = first[0] - last[0], first[1] - last[1]
+    if abs(dy) <= tolerance and abs(dx) > tolerance:
+        result[-1] = (last[0], first[1])
+    elif abs(dx) <= tolerance and abs(dy) > tolerance:
+        result[-1] = (first[0], last[1])
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="曲线折线化与网格吸附")
     parser.add_argument("font", type=Path, help="输入 TTF")
     parser.add_argument("-o", "--output", required=True, type=Path, help="输出 TTF")
     parser.add_argument("--tolerance", type=float, default=12, help="折线最大偏差，默认 12")
     parser.add_argument("--snap", type=float, default=0, help="坐标吸附网格，0 表示不吸附")
+    parser.add_argument("--orthogonal", action="store_true", help="把接近水平/垂直的线段拉正")
+    parser.add_argument("--orthogonal-tolerance", type=float, default=8, help="方向吸附容差，默认 8")
     args = parser.parse_args()
 
     font = TTFont(args.font)
@@ -115,6 +140,8 @@ def main() -> None:
         pen = TTGlyphPen(None)
         for contour in recording_contours(recording, args.tolerance):
             points = [snap(point, args.snap) for point in contour]
+            if args.orthogonal:
+                points = regularize(points, args.orthogonal_tolerance)
             pen.moveTo(points[0])
             for point in points[1:]:
                 pen.lineTo(point)
