@@ -18,7 +18,7 @@ function Invoke-Step {
 }
 
 Invoke-Step '裁剪汉字子集' {
-    python build/subset_font.py $cjk --text-file data/test-chars.txt --unicodes '0x3000-0x303F,0xFF01-0xFF60' --exclude-from $latin --drop-tables 'GSUB,GPOS,GDEF,BASE,vhea,vmtx' -o dist/cjk-subset.otf
+    python build/subset_font.py $cjk --text-file data/common-3500.txt --text-file data/test-chars.txt --unicodes '0x3000-0x303F,0xFF01-0xFF60' --exclude-from $latin --drop-tables 'GSUB,GPOS,GDEF,BASE,vhea,vmtx' -o dist/cjk-subset.otf
 }
 Invoke-Step 'CFF 转 TrueType' {
     otf2ttf dist/cjk-subset.otf -o dist/cjk-subset.ttf --overwrite

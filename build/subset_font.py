@@ -36,15 +36,15 @@ def main() -> None:
     parser.add_argument("font", type=Path, help="输入字体")
     parser.add_argument("-o", "--output", required=True, type=Path, help="输出字体")
     parser.add_argument("--text", help="要保留的字符字符串")
-    parser.add_argument("--text-file", type=Path, help="要保留的字符文件（UTF-8）")
+    parser.add_argument("--text-file", action="append", dest="text_files", default=[], type=Path, help="要保留的字符文件（UTF-8，可重复）")
     parser.add_argument("--unicodes", help="码位或范围，如 0x20-0x7E,0x4E00-0x9FFF")
     parser.add_argument("--exclude-from", type=Path, help="排除该字体已有的码位，避免合并时出现重复字形")
     parser.add_argument("--drop-tables", default="", help="逗号分隔的要丢弃的表，如 GSUB,GPOS,GDEF")
     args = parser.parse_args()
 
     text = args.text or ""
-    if args.text_file:
-        text += args.text_file.read_text(encoding="utf-8")
+    for text_file in args.text_files:
+        text += text_file.read_text(encoding="utf-8")
     unicodes = parse_unicodes(args.unicodes) if args.unicodes else []
     if not text and not unicodes:
         raise SystemExit("请用 --text、--text-file 或 --unicodes 指定要保留的字符。")
