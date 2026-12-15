@@ -61,7 +61,7 @@ pip install -r requirements.txt
 
 ## 路线图
 
-分阶段计划见 [`docs/roadmap.md`](docs/roadmap.md)。
+分阶段计划见 [`docs/roadmap.md`](docs/roadmap.md)，交接说明见 [`docs/handover.md`](docs/handover.md)。
 
 ## 贡献
 
