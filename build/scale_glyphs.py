@@ -17,6 +17,16 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
+CJK_RANGES = [
+    (0x3400, 0x4DBF),    # 扩展 A
+    (0x4E00, 0x9FFF),    # 基本区
+    (0x20000, 0x2FA1F),  # 扩展 B 及以后
+]
+
+
+def is_cjk(codepoint: int) -> bool:
+    return any(start <= codepoint <= end for start, end in CJK_RANGES)
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="按比例缩放字形（不改步进）")
@@ -25,6 +35,7 @@ def main() -> None:
     parser.add_argument("--scale-x", type=float, default=1.0, help="水平缩放，默认 1.0")
     parser.add_argument("--scale-y", type=float, default=1.0, help="垂直缩放，默认 1.0")
     parser.add_argument("--center-y", type=float, default=0, help="垂直缩放基准，默认基线 0")
+    parser.add_argument("--cjk-only", action="store_true", help="只缩放汉字字形，标点保持不变")
     args = parser.parse_args()
 
     font = TTFont(args.font)
@@ -32,10 +43,17 @@ def main() -> None:
     glyf = font["glyf"]
     hmtx = font["hmtx"]
 
+    allowed = None
+    if args.cjk_only:
+        cmap = font.getBestCmap() or {}
+        allowed = {glyph for cp, glyph in cmap.items() if is_cjk(cp)}
+
     results = {}
     processed = 0
     for name in font.getGlyphOrder():
         if name == ".notdef":
+            continue
+        if allowed is not None and name not in allowed:
             continue
         glyph = glyf[name]
         if glyph.numberOfContours == 0:
