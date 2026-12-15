@@ -48,6 +48,9 @@ foreach ($style in $styles) {
     Invoke-Step "统一度量（$name）" {
         python build/fix_metrics.py "dist/WuzhiMonoSC-$name.ttf"
     }
+    Invoke-Step "对齐框线（$name）" {
+        python build/align_boxdrawing.py "dist/WuzhiMonoSC-$name.ttf"
+    }
     Invoke-Step "校验（$name）" {
         python build/validate.py "dist/WuzhiMonoSC-$name.ttf"
     }

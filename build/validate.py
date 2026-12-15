@@ -75,6 +75,34 @@ def check_widths(font: TTFont, metrics: dict) -> list[str]:
     return errors
 
 
+def check_box_drawing(font: TTFont) -> list[str]:
+    """框线与方块字符必须覆盖整个行框，否则 TUI 会出现断线。"""
+    if "glyf" not in font:
+        return []
+    errors: list[str] = []
+    cmap = font.getBestCmap() or {}
+    hhea = font["hhea"]
+
+    vertical = cmap.get(0x2502)
+    if vertical:
+        glyph = font["glyf"][vertical]
+        if glyph.yMin > hhea.descent or glyph.yMax < hhea.ascent:
+            errors.append(
+                f"框线竖线未覆盖行框：{glyph.yMin}..{glyph.yMax}，"
+                f"应为 {hhea.descent}..{hhea.ascent}"
+            )
+
+    horizontal = cmap.get(0x2500)
+    if horizontal:
+        glyph = font["glyf"][horizontal]
+        advance = font["hmtx"][horizontal][0]
+        if glyph.xMin > 0 or glyph.xMax < advance:
+            errors.append(
+                f"框线横线未铺满单元格：{glyph.xMin}..{glyph.xMax}，单元格宽 {advance}"
+            )
+    return errors
+
+
 def check_names(font: TTFont, names: dict) -> list[str]:
     errors: list[str] = []
     name_table = font["name"]
@@ -129,6 +157,7 @@ def main() -> int:
             f"unitsPerEm = {font['head'].unitsPerEm}，应为 {metrics['unitsPerEm']}"
         )
     errors += check_widths(font, metrics)
+    errors += check_box_drawing(font)
     errors += check_names(font, names)
 
     if errors:
