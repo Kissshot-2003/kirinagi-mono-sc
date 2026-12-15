@@ -1,0 +1,76 @@
+# 雾栀（Wuzhi）等宽字体
+
+面向中文编程场景的开源免费等宽字体。拉丁字母、数字与符号采用几何化的等宽骨架；汉字为双宽设计，与拉丁部分共享同一套度量。
+
+- 英文家族名：`Wuzhi Mono SC`
+- 中文家族名：`雾栀等宽`
+- 许可证：SIL Open Font License 1.1，见 [`LICENSE`](LICENSE)
+- 当前状态：项目骨架，尚未发布
+
+## 设计目标
+
+- **严格等宽网格**：拉丁步进 500，汉字与全角标点步进 1000（`unitsPerEm = 1000`）
+- **科技感来自细节**：方正骨架、切角、方形端点、均匀字怀，而不是夸张变形
+- **编程可读性优先**：`0/O`、`1/l/I`、`rn/m` 可区分，框线字符跨格连续
+- **汉字基于开源字体重构**：遵守 OFL 保留字体名条款，衍生字体必须改名
+
+## 度量规范
+
+| 项目 | 值 | 说明 |
+|---|---|---|
+| unitsPerEm | 1000 | 与基础字体一致 |
+| 拉丁步进 | 500 | 等宽单元格 |
+| 汉字 / 全角步进 | 1000 | 必须等于 2 × 拉丁 |
+| 半角标点 | 500 | |
+| 汉字字面框 | 约 880 | 四周留白，可再调 |
+
+具体数值在 [`config/metrics.json`](config/metrics.json)，设计原则在 [`docs/design-brief.md`](docs/design-brief.md)。
+
+## 目录结构
+
+```
+雾栀字体/
+├── build/          # 构建、合并、改名、检查、样张脚本
+├── config/         # 命名与度量配置
+├── data/           # 字符集等构建数据
+├── docs/           # 设计纲要与路线图
+├── sources/        # 基础字体（不入库，见 sources/README.md）
+├── tests/          # 测试与生成的样张
+├── dist/           # 构建产物（不入库）
+├── AUTHORS.md      # 作者与基础字体致谢
+├── LICENSE         # SIL Open Font License 1.1
+└── README.md
+```
+
+## 获取基础字体
+
+基础字体体积大、许可证独立，不纳入版本库。下载地址与注意事项见 [`sources/README.md`](sources/README.md)。
+
+## 构建
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 一键构建：裁剪 → 轮廓转换 → 合并 → 改名 → 度量 → 校验 → 样张
+.\build\build.ps1
+```
+
+脚本默认使用 `sources/latin/Iosevka-Regular.ttf` 与 `sources/cjk/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf`，字符集来自 `data/test-chars.txt`。产物在 `dist/`，样张在 `tests/specimen.html`。
+
+## 路线图
+
+分阶段计划见 [`docs/roadmap.md`](docs/roadmap.md)。
+
+## 贡献
+
+欢迎提交字形修正、度量问题与测试样张。提交前请先跑一遍 `python build/validate.py`。
+
+## 致谢
+
+基础字体、参考项目与灵感来源见 [`AUTHORS.md`](AUTHORS.md)。
+
+## 许可证
+
+本项目（字体、构建脚本与文档）以 SIL Open Font License 1.1 发布，详见 [`LICENSE`](LICENSE)。

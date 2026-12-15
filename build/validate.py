@@ -1,0 +1,145 @@
+"""检查构建产物的度量、命名与网格对齐。
+
+用法：
+    python build/validate.py dist/WuzhiMonoSC-Regular.ttf
+
+不传路径时自动检查 dist/ 下的第一个字体文件。
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import unicodedata
+from pathlib import Path
+
+from fontTools.ttLib import TTFont
+
+from common import DIST_DIR, load_metrics, load_names
+
+CJK_RANGES = [
+    (0x3400, 0x4DBF),    # 扩展 A
+    (0x4E00, 0x9FFF),    # 基本区
+    (0x20000, 0x2FA1F),  # 扩展 B 及以后
+]
+FULLWIDTH_RANGES = [
+    (0x3000, 0x303F),    # 中日韩标点
+    (0xFF01, 0xFF60),    # 全角形式
+]
+HALFWIDTH_RANGES = [
+    (0xFF61, 0xFFDC),    # 半角片假名等
+]
+
+# 用户可见的主字体名，不能出现基础字体的保留名
+PRIMARY_NAME_IDS = {1, 3, 4, 6, 16, 17}
+RESERVED_NAMES = ("Source", "Iosevka", "Noto")
+MAX_REPORTED_WIDTH_ERRORS = 40
+
+
+def in_ranges(codepoint: int, ranges: list[tuple[int, int]]) -> bool:
+    return any(start <= codepoint <= end for start, end in ranges)
+
+
+def check_widths(font: TTFont, metrics: dict) -> list[str]:
+    errors: list[str] = []
+    cmap = font.getBestCmap() or {}
+    counts = {"latin": 0, "cjk": 0, "fullwidth": 0, "halfwidth": 0}
+
+    for codepoint, glyph_name in sorted(cmap.items()):
+        # 组合类字符（声调符号、变音符等）允许零宽或窄宽，不参与网格检查
+        if unicodedata.category(chr(codepoint)).startswith("M"):
+            continue
+
+        width = font["hmtx"][glyph_name][0]
+        expected = None
+        kind = ""
+
+        if 0x20 <= codepoint <= 0x7E:
+            expected, kind = metrics["latinAdvance"], "latin"
+        elif in_ranges(codepoint, CJK_RANGES):
+            expected, kind = metrics["cjkAdvance"], "cjk"
+        elif in_ranges(codepoint, FULLWIDTH_RANGES):
+            expected, kind = metrics["cjkAdvance"], "fullwidth"
+        elif in_ranges(codepoint, HALFWIDTH_RANGES):
+            expected, kind = metrics["halfwidthAdvance"], "halfwidth"
+
+        if expected is None:
+            continue
+
+        counts[kind] += 1
+        if width != expected and len(errors) < MAX_REPORTED_WIDTH_ERRORS:
+            errors.append(
+                f"U+{codepoint:04X} {glyph_name}: 宽度 {width}，应为 {expected}（{kind}）"
+            )
+
+    print("  网格统计：" + "，".join(f"{key}={value}" for key, value in counts.items()))
+    return errors
+
+
+def check_names(font: TTFont, names: dict) -> list[str]:
+    errors: list[str] = []
+    name_table = font["name"]
+    primary_values: list[str] = []
+
+    for record in name_table.names:
+        if record.nameID not in PRIMARY_NAME_IDS:
+            continue
+        try:
+            value = record.toUnicode()
+        except UnicodeDecodeError:
+            continue
+        primary_values.append(value)
+        lowered = value.lower()
+        for reserved in RESERVED_NAMES:
+            if reserved.lower() in lowered:
+                errors.append(
+                    f"nameID {record.nameID} 仍包含保留名“{reserved}”：{value}"
+                )
+
+    joined = " ".join(primary_values)
+    if names["familyEn"] not in joined and names["familyZh"] not in joined:
+        errors.append(f"未找到家族名“{names['familyEn']}”或“{names['familyZh']}”")
+
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="检查字体度量、命名与网格对齐")
+    parser.add_argument("font", nargs="?", type=Path, help="字体文件（默认取 dist/ 下第一个）")
+    args = parser.parse_args()
+
+    font_path = args.font
+    if font_path is None:
+        candidates = sorted(DIST_DIR.glob("*.ttf")) + sorted(DIST_DIR.glob("*.otf"))
+        if not candidates:
+            print("dist/ 下没有字体文件，请先构建。", file=sys.stderr)
+            return 2
+        font_path = candidates[0]
+
+    metrics = load_metrics()
+    names = load_names()
+    font = TTFont(font_path)
+
+    print(f"检查：{font_path}")
+    print(f"  字形数：{len(font.getGlyphOrder())}")
+    print(f"  码位数：{len(font.getBestCmap() or {})}")
+
+    errors: list[str] = []
+    if font["head"].unitsPerEm != metrics["unitsPerEm"]:
+        errors.append(
+            f"unitsPerEm = {font['head'].unitsPerEm}，应为 {metrics['unitsPerEm']}"
+        )
+    errors += check_widths(font, metrics)
+    errors += check_names(font, names)
+
+    if errors:
+        print(f"\n发现 {len(errors)} 个问题：")
+        for error in errors:
+            print(f"  - {error}")
+        return 1
+
+    print("\n通过：度量、命名与网格对齐检查均无问题。")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

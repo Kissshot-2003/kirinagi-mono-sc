@@ -1,0 +1,115 @@
+"""生成浏览器样张，用于目视检查度量、对齐与可读性。
+
+用法：
+    python build/make_specimen.py
+
+输出：tests/specimen.html
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from string import Template
+
+from common import DIST_DIR, TESTS_DIR, load_names
+
+SIZES = [10, 11, 12, 13, 14, 16, 18, 20, 24, 32]
+
+TEMPLATE = Template("""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>雾栀等宽 · 样张</title>
+<style>
+  @font-face {
+    font-family: "Wuzhi Specimen";
+    src: url("$font_url");
+    font-display: block;
+  }
+  :root { --font: "Wuzhi Specimen", "Cascadia Mono", Consolas, monospace; }
+  body {
+    font-family: var(--font);
+    margin: 2rem auto;
+    max-width: 72rem;
+    padding: 0 1.5rem;
+    line-height: 1.6;
+  }
+  h2 { margin-top: 2.5rem; border-bottom: 1px solid #ccc; padding-bottom: .3rem; }
+  .ladder p { margin: .2rem 0; }
+  pre { background: #f6f6f6; padding: 1rem; overflow-x: auto; line-height: 1.5; }
+  .ruler { color: #999; }
+  .box { white-space: pre; line-height: 1.2; }
+  .zoom { font-size: 32px; }
+</style>
+</head>
+<body>
+<h1>雾栀等宽 · 样张</h1>
+<p>字体文件：<code>$font_url</code>（未构建时会回退到系统等宽字体）</p>
+
+<h2>字号阶梯</h2>
+<div class="ladder">
+$size_ladder
+</div>
+
+<h2>拉丁与数字</h2>
+<p>The quick brown fox jumps over the lazy dog.</p>
+<p>0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz</p>
+<p class="zoom">0O 1lI rn m — 易混字符放大检查</p>
+
+<h2>汉字</h2>
+<p>雾里看花，栀子在夜里开花。编程字体的汉字必须与拉丁字符严格对齐。</p>
+<p>的一是在不了有和人这中大为上个国我以要他时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所民得经十三之进着等部度家电力里如水化高自二理起小物现实加量都两体制机当使点从业本去把性好应开它合还因由其些然前外天政四日那社义事平形相全表间样与关各重新线内数正心反你明看原又么利比或但质气第向道命此变条只没结解问意建月公无系军很情者最立代想已通并提直题党程展五果料象员革位入常文总次品式活设及管特件长求老头基资边流路级少图山统接知较将组见计别她手角期根论运农指几九区强放决西被干做必战先回则任取据处队南给色光门即保治北造百规热领七海口东导器压志世金增争济阶油思术极交受联什认六共权收证改清己美再采转更单风切打白教速花带安场身车例真务具万每目至达走积示议声报斗完类八离华名确才科张信马节话米整空元况今集温传土许步群广石记需段研界拉林律叫且究观越织装影算低持音众书布复容儿须际商非验连断深难近矿千周委素技备半办青省列习响约支般史感劳便团往酸历市克何除消构府称太准精值号率族维划选标写存候毛亲快效斯院查江型眼王按格养易置派层片始却专状育厂京识适属圆包火住调满县局照参红细引听该铁价严龙飞</p>
+
+<h2>代码片段</h2>
+<pre>fn main() {
+    let mut total = 0;
+    for i in 0..10 {
+        total += i * i;
+    }
+    println!("合计 = {total}");  // 注释里的中文
+}</pre>
+
+<h2>对齐标尺（每 10 列一个刻度）</h2>
+<pre class="ruler">0123456789|0123456789|0123456789|0123456789|0123456789|</pre>
+<pre>abcdefghij|abcdefghij|abcdefghij|abcdefghij|abcdefghij|
+汉字汉字汉|字汉字汉字|汉字汉字汉|字汉字汉字|汉字汉字汉|
+0123456789|0123456789|0123456789|0123456789|0123456789|</pre>
+
+<h2>框线连续性</h2>
+<div class="box">┌─────────┬─────────┐
+│ 雾栀      │ Wuzhi   │
+├─────────┼─────────┤
+│ ▁▂▃▄▅▆▇█ │ ░▒▓     │
+└─────────┴─────────┘</div>
+
+<h2>标点</h2>
+<p>全角：，。！？；：「」『』（）【】《》〈〉—…·</p>
+<p>半角：, . ! ? ; : ( ) [ ] &lt; &gt; - _ / \\ @ # $$ % ^ &amp; * + = ~ ` |</p>
+</body>
+</html>
+""")
+
+
+def find_font_url() -> str:
+    names = load_names()
+    stem = Path(names["fileName"]).stem
+    candidates = sorted(DIST_DIR.glob(f"{stem}.*"))
+    if candidates:
+        return f"../dist/{candidates[0].name}"
+    return f"../dist/{names['fileName']}"
+
+
+def main() -> None:
+    font_url = find_font_url()
+    size_ladder = "\n".join(
+        f'<p style="font-size:{size}px">雾栀等宽 Wuzhi Mono {size}px · 0O1lI rn m</p>'
+        for size in SIZES
+    )
+    html = TEMPLATE.substitute(font_url=font_url, size_ladder=size_ladder)
+    TESTS_DIR.mkdir(parents=True, exist_ok=True)
+    output = TESTS_DIR / "specimen.html"
+    output.write_text(html, encoding="utf-8")
+    print(f"已生成：{output}")
+
+
+if __name__ == "__main__":
+    main()

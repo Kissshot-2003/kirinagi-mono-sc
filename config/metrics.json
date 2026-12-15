@@ -1,0 +1,12 @@
+{
+  "unitsPerEm": 1000,
+  "latinAdvance": 500,
+  "cjkAdvance": 1000,
+  "halfwidthAdvance": 500,
+  "cjkFaceBox": 880,
+  "capHeight": 735,
+  "xHeight": 520,
+  "ascender": 1000,
+  "descender": -250,
+  "lineGap": 0
+}

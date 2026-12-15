@@ -1,0 +1,21 @@
+# 构建产物
+dist/
+
+# 生成的样张
+tests/specimen.html
+
+# 基础字体（体积大，不纳入版本库）
+sources/**/*.ttf
+sources/**/*.otf
+sources/**/*.ttc
+sources/**/*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
