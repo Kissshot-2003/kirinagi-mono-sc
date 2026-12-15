@@ -23,8 +23,11 @@ Invoke-Step '裁剪汉字子集' {
 Invoke-Step 'CFF 转 TrueType' {
     otf2ttf dist/cjk-subset.otf -o dist/cjk-subset.ttf --overwrite
 }
+Invoke-Step '调整汉字长宽比' {
+    python build/scale_glyphs.py dist/cjk-subset.ttf -o dist/cjk-subset-scaled.ttf --scale-x 1.03 --scale-y 0.97 --cjk-only
+}
 Invoke-Step '合并拉丁与汉字' {
-    python build/merge_fonts.py --latin $latin --cjk dist/cjk-subset.ttf -o dist/merged.ttf
+    python build/merge_fonts.py --latin $latin --cjk dist/cjk-subset-scaled.ttf -o dist/merged.ttf
 }
 Invoke-Step '改名为雾栀' {
     python build/rename_font.py dist/merged.ttf -o dist/WuzhiMonoSC-Regular.ttf
