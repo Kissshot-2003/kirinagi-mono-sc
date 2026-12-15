@@ -5,7 +5,7 @@
 - 英文家族名：`Wuzhi Mono SC`
 - 中文家族名：`雾栀等宽`
 - 许可证：SIL Open Font License 1.1，见 [`LICENSE`](LICENSE)
-- 当前状态：项目骨架，尚未发布
+- 当前状态：开发中（Regular / Bold 可构建，尚未发布）
 
 ## 设计目标
 
