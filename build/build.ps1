@@ -28,7 +28,7 @@ foreach ($style in $styles) {
     }
 
     Invoke-Step "裁剪汉字子集（$name）" {
-        python build/subset_font.py $cjk --text-file data/common-3500.txt --text-file data/test-chars.txt --unicodes '0x3000-0x303F,0xFF01-0xFF60' --exclude-from $latin --drop-tables 'GSUB,GPOS,GDEF,BASE,vhea,vmtx' -o "dist/cjk-$tag-subset.otf"
+        python build/subset_font.py $cjk --text-file data/general-standard-8105.txt --text-file data/test-chars.txt --unicodes '0x3000-0x303F,0xFF01-0xFF60' --exclude-from $latin --drop-tables 'GSUB,GPOS,GDEF,BASE,vhea,vmtx' -o "dist/cjk-$tag-subset.otf"
     }
     Invoke-Step "CFF 转 TrueType（$name）" {
         otf2ttf "dist/cjk-$tag-subset.otf" -o "dist/cjk-$tag-subset.ttf" --overwrite
