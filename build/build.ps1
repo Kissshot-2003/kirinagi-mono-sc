@@ -59,5 +59,8 @@ foreach ($style in $styles) {
 Invoke-Step '生成样张' {
     python build/make_specimen.py
 }
+Invoke-Step '打包发布版' {
+    python build/package_release.py
+}
 
 Write-Host '完成：dist\WuzhiMonoSC-Regular.ttf、dist\WuzhiMonoSC-Bold.ttf' -ForegroundColor Green
