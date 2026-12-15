@@ -33,7 +33,7 @@ README_TEMPLATE = Template("""# 雾栀等宽 Wuzhi Mono SC $version
 - unitsPerEm：1000
 - 拉丁步进：500
 - 汉字与全角标点：1000（恰好两个单元格）
-- 字形来源：Iosevka 34.9.2（拉丁）+ 思源黑体 Source Han Sans SC 2.005R（汉字），经长宽比调整与切角处理
+- 字形来源：Iosevka 34.9.2（拉丁）+ 未来荧黑 Glow Sans SC Normal 0.93（汉字），经长宽比与几何化调整
 - 版权声明见字体的 name 表与 `OFL.txt`
 
 ## 安装

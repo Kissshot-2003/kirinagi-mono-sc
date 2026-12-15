@@ -3,8 +3,15 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-$latinDir = 'sources\latin'
-$cjkDir = 'sources\cjk\OTF\SimplifiedChinese'
+# 基础字体来源：换基底时只需改这里
+$latinSources = @{
+    Regular = 'sources\latin\Iosevka-Regular.ttf'
+    Bold    = 'sources\latin\Iosevka-Bold.ttf'
+}
+$cjkSources = @{
+    Regular = 'sources\cjk-glow\GlowSansSC-Normal-Book.otf'
+    Bold    = 'sources\cjk-glow\GlowSansSC-Normal-Bold.otf'
+}
 $styles = @(
     @{ Name = 'Regular'; Weight = 400; StyleZh = '常规' },
     @{ Name = 'Bold'; Weight = 700; StyleZh = '粗体' }
@@ -20,8 +27,8 @@ function Invoke-Step {
 foreach ($style in $styles) {
     $name = $style.Name
     $tag = $name.ToLower()
-    $latin = Join-Path $latinDir "Iosevka-$name.ttf"
-    $cjk = Join-Path $cjkDir "SourceHanSansSC-$name.otf"
+    $latin = $latinSources[$name]
+    $cjk = $cjkSources[$name]
 
     foreach ($path in @($latin, $cjk)) {
         if (-not (Test-Path $path)) { throw "缺少基础字体：$path（见 sources/README.md）" }
@@ -37,7 +44,7 @@ foreach ($style in $styles) {
         python build/scale_glyphs.py "dist/cjk-$tag-subset.ttf" -o "dist/cjk-$tag-scaled.ttf" --scale-x 1.03 --scale-y 0.97 --cjk-only
     }
     Invoke-Step "几何化造型（$name）" {
-        python build/geometrize.py "dist/cjk-$tag-scaled.ttf" -o "dist/cjk-$tag-styled.ttf" --tolerance 16
+        python build/geometrize.py "dist/cjk-$tag-scaled.ttf" -o "dist/cjk-$tag-styled.ttf" --tolerance 8
     }
     Invoke-Step "合并拉丁与汉字（$name）" {
         python build/merge_fonts.py --latin $latin --cjk "dist/cjk-$tag-styled.ttf" -o "dist/merged-$tag.ttf"

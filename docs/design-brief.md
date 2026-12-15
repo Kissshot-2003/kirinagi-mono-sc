@@ -55,6 +55,19 @@
 - 汉字最大墨宽 959，水平放大严格不越界的上限约为 `x1.04`。
 - **造型参数**：采用几何化 `--tolerance 16`（曲线折线化，替代早期的切角方案）。对比见 `tests/geometrize-compare.html`。
 
+### 基底切换：未来荧黑（2026-12-15）
+
+| 字体 | 竖笔 |
+|---|---|
+| Iosevka Regular | 78 |
+| 未来荧黑 Book | 80 / 78 |
+| 未来荧黑 Regular | 62 |
+| 未来荧黑 Medium | 94 |
+
+- 采用 Book 作为 Regular、Bold 作为 Bold
+- 几何化偏差降到 `--tolerance 8`，保留未来荧黑的几何曲线
+- 与 Sarasa Mono SC 的汉字 IoU 从 0.968 降到 0.828
+
 ## 参考
 
 - Iosevka：参数化等宽设计

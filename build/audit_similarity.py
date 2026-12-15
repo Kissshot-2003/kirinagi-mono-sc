@@ -31,7 +31,7 @@ CANDIDATES = [
 ]
 
 # 不应出现在 name 表中的其他字体/厂商名（Adobe 等基础字体版权方除外）
-NAME_BLACKLIST = ["Sarasa", "Luocheng", "Microsoft", "Apple", "Google"]
+NAME_BLACKLIST = ["Sarasa", "Luocheng", "Microsoft", "Apple", "Google", "Glow"]
 
 SIZE = 256
 NORMALIZED = 128
