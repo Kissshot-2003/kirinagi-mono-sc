@@ -36,8 +36,8 @@ foreach ($style in $styles) {
     Invoke-Step "调整汉字长宽比（$name）" {
         python build/scale_glyphs.py "dist/cjk-$tag-subset.ttf" -o "dist/cjk-$tag-scaled.ttf" --scale-x 1.03 --scale-y 0.97 --cjk-only
     }
-    Invoke-Step "切角造型（$name）" {
-        python build/stylize.py "dist/cjk-$tag-scaled.ttf" -o "dist/cjk-$tag-styled.ttf" --threshold 30 --max-chord 240
+    Invoke-Step "几何化造型（$name）" {
+        python build/geometrize.py "dist/cjk-$tag-scaled.ttf" -o "dist/cjk-$tag-styled.ttf" --tolerance 16
     }
     Invoke-Step "合并拉丁与汉字（$name）" {
         python build/merge_fonts.py --latin $latin --cjk "dist/cjk-$tag-styled.ttf" -o "dist/merged-$tag.ttf"
