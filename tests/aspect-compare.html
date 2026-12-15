@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>雾栀 · 长宽比试验</title>
+<style>
+@font-face { font-family: "原版"; src: url("../dist/cjk-subset.ttf"); }
+@font-face { font-family: "x0.94"; src: url("../dist/cjk-x94.ttf"); }
+@font-face { font-family: "x0.88"; src: url("../dist/cjk-x88.ttf"); }
+@font-face { font-family: "x0.94 + y1.04"; src: url("../dist/cjk-x94-y104.ttf"); }
+.orig { font-family: "原版", sans-serif; }
+.x94 { font-family: "x0.94", sans-serif; }
+.x88 { font-family: "x0.88", sans-serif; }
+.x94y104 { font-family: "x0.94 + y1.04", sans-serif; }
+body { margin: 2rem auto; max-width: 1100px; padding: 0 1.5rem; line-height: 1.6; }
+h1 { font-size: 1.4rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+.row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
+.label { font-size: .8rem; color: #888; white-space: nowrap; }
+.note { color: #666; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>雾栀 · 长宽比试验</h1>
+<p class="note">步进保持 1000 不变，只缩放墨迹。对比横向收窄 0.94、0.88，以及 0.94 + 纵向 1.04。</p>
+<h2>14px</h2><div class="row"><span class="label">原版</span><span class="sample orig" style="font-size:14px">雾栀等宽编程字体，终端对齐测试。永字八法：点横竖撇捺折钩提。</span></div><div class="row"><span class="label">x0.94</span><span class="sample x94" style="font-size:14px">雾栀等宽编程字体，终端对齐测试。永字八法：点横竖撇捺折钩提。</span></div><div class="row"><span class="label">x0.88</span><span class="sample x88" style="font-size:14px">雾栀等宽编程字体，终端对齐测试。永字八法：点横竖撇捺折钩提。</span></div><div class="row"><span class="label">x0.94 + y1.04</span><span class="sample x94y104" style="font-size:14px">雾栀等宽编程字体，终端对齐测试。永字八法：点横竖撇捺折钩提。</span></div><h2>24px</h2><div class="row"><span class="label">原版</span><span class="sample orig" style="font-size:24px">雾栀等宽编程字体，终端对齐。永字八法：口日目田国。</span></div><div class="row"><span class="label">x0.94</span><span class="sample x94" style="font-size:24px">雾栀等宽编程字体，终端对齐。永字八法：口日目田国。</span></div><div class="row"><span class="label">x0.88</span><span class="sample x88" style="font-size:24px">雾栀等宽编程字体，终端对齐。永字八法：口日目田国。</span></div><div class="row"><span class="label">x0.94 + y1.04</span><span class="sample x94y104" style="font-size:24px">雾栀等宽编程字体，终端对齐。永字八法：口日目田国。</span></div><h2>44px</h2><div class="row"><span class="label">原版</span><span class="sample orig" style="font-size:44px">雾栀等宽，永字八法。</span></div><div class="row"><span class="label">x0.94</span><span class="sample x94" style="font-size:44px">雾栀等宽，永字八法。</span></div><div class="row"><span class="label">x0.88</span><span class="sample x88" style="font-size:44px">雾栀等宽，永字八法。</span></div><div class="row"><span class="label">x0.94 + y1.04</span><span class="sample x94y104" style="font-size:44px">雾栀等宽，永字八法。</span></div>
+</body>
+</html>
