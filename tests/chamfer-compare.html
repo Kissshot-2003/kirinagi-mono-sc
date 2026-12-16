@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>雾栀 · 切角强度对比</title>
+<link rel="icon" href="data:,">
 <style>
-
-
-body { margin: 2rem auto; max-width: 1150px; padding: 0 1.5rem; line-height: 1.5; }
-h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
-.row { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
-.label { font-size: .8rem; color: #888; white-space: nowrap; }
-table { border-collapse: collapse; margin-top: .5rem; }
-th, td { border: 1px solid #ddd; padding: .35rem .8rem; text-align: left; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-.note { color: #666; font-size: .9rem; }
+  @font-face { font-family: "creg"; src: url("../dist/cjk-subset-scaled.ttf"); }
+  @font-face { font-family: "cmild"; src: url("../dist/cjk-cut-mild.ttf"); }
+  @font-face { font-family: "cstrong"; src: url("../dist/cjk-cut-strong.ttf"); }
+  @font-face { font-family: "cmax"; src: url("../dist/cjk-cut-max.ttf"); }
+  .creg { font-family: "creg", sans-serif; }
+  .cmild { font-family: "cmild", sans-serif; }
+  .cstrong { font-family: "cstrong", sans-serif; }
+  .cmax { font-family: "cmax", sans-serif; }
+  body { margin: 2rem auto; max-width: 1150px; padding: 0 1.5rem; line-height: 1.5; font-family: sans-serif; }
+  h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  .row { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
+  .label { font-size: .8rem; color: #888; white-space: nowrap; }
+  .note { color: #666; font-size: .9rem; }
 </style>
 </head>
 <body>
 <h1>雾栀 · 切角强度对比</h1>
-<p class="note">同一底稿（已做 x1.03/y0.97），不同切角阈值。数字为「国」的墨迹面积。</p>
-
-<h2>墨迹面积</h2>
-<table><tr><th>变体</th><th>国</th></tr></table>
+<p class="note">早期切角方案：轻切 50/160、强切 30/240、极切 20/320。最终已被几何化方案替代。</p>
+<h2>24px</h2><div class="row"><span class="label">原版</span><span class="creg" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><div class="row"><span class="label">轻切 50/160</span><span class="cmild" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><div class="row"><span class="label">强切 30/240</span><span class="cstrong" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><div class="row"><span class="label">极切 20/320</span><span class="cmax" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><h2>48px</h2><div class="row"><span class="label">原版</span><span class="creg" style="font-size:48px">雾栀等宽编程字体</span></div><div class="row"><span class="label">轻切 50/160</span><span class="cmild" style="font-size:48px">雾栀等宽编程字体</span></div><div class="row"><span class="label">强切 30/240</span><span class="cstrong" style="font-size:48px">雾栀等宽编程字体</span></div><div class="row"><span class="label">极切 20/320</span><span class="cmax" style="font-size:48px">雾栀等宽编程字体</span></div><h2>96px</h2><div class="row"><span class="label">原版</span><span class="creg" style="font-size:96px">永国</span></div><div class="row"><span class="label">轻切 50/160</span><span class="cmild" style="font-size:96px">永国</span></div><div class="row"><span class="label">强切 30/240</span><span class="cstrong" style="font-size:96px">永国</span></div><div class="row"><span class="label">极切 20/320</span><span class="cmax" style="font-size:96px">永国</span></div>
 </body>
 </html>

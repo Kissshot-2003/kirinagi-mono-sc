@@ -3,28 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>雾栀 · 字重配对对比</title>
+<link rel="icon" href="data:,">
 <style>
-
-
-body { margin: 2rem auto; max-width: 1150px; padding: 0 1.5rem; line-height: 1.6; }
-h1 { font-size: 1.4rem; }
-h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
-.row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
-.label { font-size: .8rem; color: #888; white-space: nowrap; }
-table { border-collapse: collapse; margin-top: .5rem; }
-th, td { border: 1px solid #ddd; padding: .35rem .8rem; text-align: left; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-.note { color: #666; font-size: .9rem; }
+  @font-face { font-family: "wreg"; src: url("../dist/cjk-subset.ttf"); }
+  @font-face { font-family: "wlight"; src: url("../dist/cjk-light-subset.ttf"); }
+  @font-face { font-family: "wnorm"; src: url("../dist/cjk-normal-subset.ttf"); }
+  .wreg { font-family: "wreg", sans-serif; }
+  .wlight { font-family: "wlight", sans-serif; }
+  .wnorm { font-family: "wnorm", sans-serif; }
+  body { margin: 2rem auto; max-width: 1150px; padding: 0 1.5rem; line-height: 1.5; font-family: sans-serif; }
+  h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  .row { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
+  .label { font-size: .8rem; color: #888; white-space: nowrap; }
+  .note { color: #666; font-size: .9rem; }
 </style>
 </head>
 <body>
 <h1>雾栀 · 字重配对对比</h1>
-<p class="note">拉丁固定为 Iosevka Regular，汉字分别使用思源黑体 Regular / Light / Normal。</p>
-
-<h2>墨迹面积（同一字形的黑色像素量，越小越细）</h2>
-<table>
-<tr><th>思源字重</th><th>中</th><th>国</th><th>雾</th><th>栀</th></tr>
-
-</table>
+<p class="note">早期使用思源黑体时的对照：Regular / Light / Normal 的竖笔与字面观感。</p>
+<h2>24px</h2><div class="row"><span class="label">思源 Regular</span><span class="wreg" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><div class="row"><span class="label">思源 Light</span><span class="wlight" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><div class="row"><span class="label">思源 Normal</span><span class="wnorm" style="font-size:24px">雾栀等宽编程字体，终端对齐测试。</span></div><h2>48px</h2><div class="row"><span class="label">思源 Regular</span><span class="wreg" style="font-size:48px">雾栀等宽编程字体</span></div><div class="row"><span class="label">思源 Light</span><span class="wlight" style="font-size:48px">雾栀等宽编程字体</span></div><div class="row"><span class="label">思源 Normal</span><span class="wnorm" style="font-size:48px">雾栀等宽编程字体</span></div><h2>96px</h2><div class="row"><span class="label">思源 Regular</span><span class="wreg" style="font-size:96px">永国</span></div><div class="row"><span class="label">思源 Light</span><span class="wlight" style="font-size:96px">永国</span></div><div class="row"><span class="label">思源 Normal</span><span class="wnorm" style="font-size:96px">永国</span></div>
 </body>
 </html>

@@ -3,19 +3,43 @@
 <head>
 <meta charset="utf-8">
 <title>雾栀 · 骨架规则化试验（20 字）</title>
+<link rel="icon" href="data:,">
 <style>
-
-
-body { margin: 2rem auto; max-width: 1300px; padding: 0 1.5rem; line-height: 1.5; }
-h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
-.row { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
-.label { font-size: .8rem; color: #888; white-space: nowrap; }
-.note { color: #666; font-size: .9rem; }
+  @font-face { font-family: "TrialOrig"; src: url("../dist/cjk-trial20.ttf"); }
+  @font-face { font-family: "Trial12"; src: url("../dist/cjk-trial20-g12.ttf"); }
+  @font-face { font-family: "Trial20"; src: url("../dist/cjk-trial20-g20.ttf"); }
+  @font-face { font-family: "Trial30"; src: url("../dist/cjk-trial20-g30.ttf"); }
+  body { margin: 2rem auto; max-width: 1300px; padding: 0 1.5rem; line-height: 1.5; font-family: sans-serif; }
+  h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  .row { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: baseline; overflow-x: auto; }
+  .label { font-size: .8rem; color: #888; white-space: nowrap; }
+  .note { color: #666; font-size: .9rem; }
+  .orig { font-family: "TrialOrig", sans-serif; }
+  .g12 { font-family: "Trial12", sans-serif; }
+  .g20 { font-family: "Trial20", sans-serif; }
+  .g30 { font-family: "Trial30", sans-serif; }
 </style>
 </head>
 <body>
 <h1>雾栀 · 骨架规则化试验</h1>
-<p class="note">20 字试验集：折线化 8 + 方向吸附 + 坐标网格 12 / 20 / 30。</p>
+<p class="note">20 字试验集：折线化 8 + 方向吸附 + 坐标网格 12 / 20 / 30。步进保持 1000。</p>
 
+<h2>24px</h2>
+<div class="row"><span class="label">原版</span><span class="orig" style="font-size:24px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+<div class="row"><span class="label">网格 12</span><span class="g12" style="font-size:24px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+<div class="row"><span class="label">网格 20</span><span class="g20" style="font-size:24px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+<div class="row"><span class="label">网格 30</span><span class="g30" style="font-size:24px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+
+<h2>48px</h2>
+<div class="row"><span class="label">原版</span><span class="orig" style="font-size:48px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+<div class="row"><span class="label">网格 12</span><span class="g12" style="font-size:48px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+<div class="row"><span class="label">网格 20</span><span class="g20" style="font-size:48px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+<div class="row"><span class="label">网格 30</span><span class="g30" style="font-size:48px">永国中的一人大小字体编程终端对齐雾栀等宽</span></div>
+
+<h2>96px</h2>
+<div class="row"><span class="label">原版</span><span class="orig" style="font-size:96px">永国</span></div>
+<div class="row"><span class="label">网格 12</span><span class="g12" style="font-size:96px">永国</span></div>
+<div class="row"><span class="label">网格 20</span><span class="g20" style="font-size:96px">永国</span></div>
+<div class="row"><span class="label">网格 30</span><span class="g30" style="font-size:96px">永国</span></div>
 </body>
 </html>

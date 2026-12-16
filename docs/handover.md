@@ -179,12 +179,12 @@ python build\audit_similarity.py
 
 ## 11. 下一步候选
 
-1. 确认 20 字骨架规则化试验（`tests/skeleton-compare.html`）是否采用网格 20 + 方向吸附。
-2. 若自动规则化到头，转向手工设计：挑高频字重画骨架。
-3. 补 Medium / Italic 或可变字重。
-4. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
-5. 建 GitHub 仓库与 0.1.0 Release。
-6. 做 `雾栀` 商标检索。
+1. 骨架规则化试验已评估，**不采用**网格吸附与方向吸附（见 `docs/design-brief.md`）；若继续提升原创性，转向手工设计：挑高频字重画骨架。
+2. 补 Medium / Italic 或可变字重。
+3. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
+4. 建 GitHub 仓库与 0.1.0 Release。
+5. 做 `雾栀` 商标检索（CNIPA 官方查询需人工完成）。
+6. 在真实 Windows Terminal / VS Code 中安装测试。
 
 ## 12. 踩过的坑
 
