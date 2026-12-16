@@ -21,8 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 FONTS = {
-    "Regular": "WuzhiMonoSC-Regular.ttf",
-    "Bold": "WuzhiMonoSC-Bold.ttf",
+    "Regular": "NebrigoMonoSC-Regular.ttf",
+    "Bold": "NebrigoMonoSC-Bold.ttf",
 }
 EDGE_CANDIDATES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
@@ -86,7 +86,7 @@ def main() -> int:
             for style, file in FONTS.items():
                 result = page.evaluate(
                     """async ({style, file}) => {
-                        const family = 'WuzhiTest' + style;
+                        const family = 'NebrigoTest' + style;
                         try {
                             const face = new FontFace(family, 'url(/dist/' + file + ')');
                             const loaded = await face.load();

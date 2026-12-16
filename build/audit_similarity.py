@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 
 from common import ROOT
 
-OUR_FONT = ROOT / "dist" / "WuzhiMonoSC-Regular.ttf"
+OUR_FONT = ROOT / "dist" / "NebrigoMonoSC-Regular.ttf"
 
 CJK_SAMPLE = "中国永的一人大字体"
 LATIN_SAMPLE = "age m0O1lI"
@@ -31,7 +31,7 @@ CANDIDATES = [
 ]
 
 # 不应出现在 name 表中的其他字体/厂商名（Adobe 等基础字体版权方除外）
-NAME_BLACKLIST = ["Sarasa", "Luocheng", "Microsoft", "Apple", "Google", "Glow"]
+NAME_BLACKLIST = ["Sarasa", "Luocheng", "Microsoft", "Apple", "Google", "Glow", "Wuzhi"]
 
 SIZE = 256
 NORMALIZED = 128

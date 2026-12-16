@@ -12,7 +12,7 @@
 - [x] 网格校验、HarfBuzz 整形测试、浏览器加载测试、GDI+ 测试、VS Code 实测
 - [x] 汉字长宽比（x1.03/y0.97）与几何化（tolerance 8）
 - [x] 原创性与合规审核（见 `docs/audit-0.1.0.md`）
-- [x] 本地发布包 `dist/release/WuzhiMonoSC-0.1.0.zip`
+- [x] 本地发布包 `dist/release/NebrigoMonoSC-0.1.0.zip`
 
 ## 待完成
 

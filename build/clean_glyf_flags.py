@@ -5,7 +5,7 @@ fontTools 合并字体会展开重复标志，可能把该位写到后续点上�
 会报 "Bad glyph flag (...), bit 6 must be set to zero for flag 1" 并拒绝字体。
 
 用法：
-    python build/clean_glyf_flags.py dist/WuzhiMonoSC-Regular.ttf
+    python build/clean_glyf_flags.py dist/NebrigoMonoSC-Regular.ttf
 """
 from __future__ import annotations
 

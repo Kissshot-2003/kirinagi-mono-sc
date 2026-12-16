@@ -1,12 +1,12 @@
 {
   "familyZh": "雾栀等宽",
-  "familyEn": "Wuzhi Mono SC",
-  "familyLatinOnly": "Wuzhi Mono",
+  "familyEn": "Nebrigo Mono SC",
+  "familyLatinOnly": "Nebrigo Mono",
   "subfamily": "Regular",
-  "postScriptName": "WuzhiMonoSC-Regular",
-  "fileName": "WuzhiMonoSC-Regular.ttf",
+  "postScriptName": "NebrigoMonoSC-Regular",
+  "fileName": "NebrigoMonoSC-Regular.ttf",
   "version": "0.1.0",
-  "vendorId": "WZHI",
+  "vendorId": "NBRG",
   "licenseUrl": "https://openfontlicense.org",
-  "copyright": "Copyright (c) 2026, Wuzhi Font Project (雾栀字体项目). Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net), and Glow Sans, Copyright (c) 2020, Celestial Phineas, (c) 2021 Project Welai. Both are licensed under the SIL Open Font License, Version 1.1."
+  "copyright": "Copyright (c) 2026, Nebrigo (雾栀) Font Project. Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net), and Glow Sans, Copyright (c) 2020, Celestial Phineas, (c) 2021 Project Welai. Both are licensed under the SIL Open Font License, Version 1.1."
 }

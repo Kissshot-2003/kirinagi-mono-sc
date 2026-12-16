@@ -5,7 +5,7 @@
 #   pwsh -File tests\test_windows_gdi.ps1 -Output sample.png
 
 param(
-    [string]$Output = (Join-Path $env:TEMP 'wuzhi-gdi-sample.png')
+    [string]$Output = (Join-Path $env:TEMP 'nebrigo-gdi-sample.png')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -14,8 +14,8 @@ Add-Type -AssemblyName System.Drawing
 $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'
 $fonts = @(
-    @{ Name = 'Regular'; File = 'WuzhiMonoSC-Regular.ttf' },
-    @{ Name = 'Bold'; File = 'WuzhiMonoSC-Bold.ttf' }
+    @{ Name = 'Regular'; File = 'NebrigoMonoSC-Regular.ttf' },
+    @{ Name = 'Bold'; File = 'NebrigoMonoSC-Bold.ttf' }
 )
 
 $collections = @{}
@@ -44,7 +44,7 @@ $bold = New-Object System.Drawing.Font($collections['Bold'].Family, 18, [System.
 $small = New-Object System.Drawing.Font($collections['Regular'].Family, 14, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
 
 $y = 18
-$graphics.DrawString('雾栀等宽 Wuzhi Mono SC · GDI+ 渲染测试', $bold, $brush, 20, $y)
+$graphics.DrawString('雾栀等宽 Nebrigo Mono SC · GDI+ 渲染测试', $bold, $brush, 20, $y)
 $y += 44
 $lines = @(
     'fn main() {',
@@ -57,7 +57,7 @@ $lines = @(
     '汉字汉字汉|字汉字汉字|雾栀等宽编|',
     '',
     '┌─────────┬─────────┐',
-    '│ 雾栀    │ Wuzhi   │',
+    '│ 雾栀    │ Nebrigo │',
     '├─────────┼─────────┤',
     '│ ▁▂▃▄▅▆▇█│ ░▒▓     │',
     '└─────────┴─────────┘'
