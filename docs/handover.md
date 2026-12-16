@@ -178,7 +178,7 @@ python build\audit_similarity.py
 - 只有 Regular/Bold，无 Italic、Medium、可变字重。
 - 不含编程连字：当前预编译 Iosevka 不把 `=>`、`!=`、`->` 等替换为连字（GSUB 的 `calt` 是语境变体，不是连字）；如需要需自行补 glyph 与 GSUB 规则。
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
-- 英文名已改为 `Nebrigo`；旧名 `Wuzhi` 在第 9 类存在在先商标 `WUZHI`（见 `docs/audit-0.1.0.md` 第 8 节）。新名 `Nebrigo` 尚未做 CNIPA 第 9/16/42 类检索。
+- 英文名已改为 `Nebrigo`；旧名 `Wuzhi` 在第 9 类存在在先商标 `WUZHI`（见 `docs/audit-0.1.0.md` 第 8 节）。新名 `Nebrigo` 已由用户在 CNIPA 检索第 9/16/42 类，无结果。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
 
 ## 11. 下一步候选
@@ -222,6 +222,6 @@ python build\audit_similarity.py
 - [ ] 打开 `tests\specimen.html` 与各 `*-compare.html`，确认观感
 - [x] VS Code 真实安装实测（已清理）；Windows Terminal 尚未实测
 - [x] 决定骨架规则化是否采用网格 20：已评估，不采用
-- [x] `雾栀` / `Wuzhi` CNIPA 检索（2026-12-16 已操作）；英文名已改为 `Nebrigo`，新名待检索
+- [x] `雾栀` / `Wuzhi` CNIPA 检索（2026-12-16 已操作）；英文名已改为 `Nebrigo`，新名第 9/16/42 类检索无结果
 - [ ] 决定发布渠道与版本号
 - [ ] 阅读 `docs/design-brief.md` 与 `docs/audit-0.1.0.md`
