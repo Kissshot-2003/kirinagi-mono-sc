@@ -13,7 +13,8 @@
 - [x] 汉字长宽比（x1.03/y0.97）与几何化（tolerance 8）
 - [x] 原创性与合规审核（见 `docs/audit-0.1.0.md`）
 - [x] 本地发布包 `dist/release/KirinagiMonoSC-0.1.0.zip`
-- [x] CNIPA 官方商标检索：`NEBRIGO` 第 9、16、42 类无结果（用户 2026-12-16 检索）
+- [x] `雾栀` / `WUZHI` CNIPA 检索（2026-12-16）；`NEBRIGO` 第 9/16/42 类无结果但已弃用
+- [x] 高频偏旁切角试验（10 偏旁 × 100 字，见 `tests/radical-compare.html`）
 
 ## 待完成
 
@@ -21,6 +22,7 @@
 - [ ] 扩展示例之外的标点与符号（竖排标点、半角假名、兼容汉字等）
 - [ ] 小字号 hinting 与灰度测试
 - [ ] Medium / Italic 或可变字重
+- [ ] `KIRINAGI` CNIPA 第 9、16、42 类检索
 - [ ] Windows Terminal 真实安装实测
 - [ ] 发布到 GitHub 并建立 0.1.0 Release
 - [ ] 若需要更强原创性：手工重画高频字骨架
