@@ -12,6 +12,7 @@ from pathlib import Path
 from string import Template
 
 from common import DIST_DIR, ROOT, load_names
+from make_specimen import BOX_LINES, check_box_lines
 
 FONT_FILES = ["WuzhiMonoSC-Regular.ttf", "WuzhiMonoSC-Bold.ttf"]
 
@@ -45,7 +46,7 @@ README_TEMPLATE = Template("""# 雾栀等宽 Wuzhi Mono SC $version
 ## 许可证
 
 以 SIL Open Font License 1.1 发布，可自由使用、修改、再分发。
-衍生字体不得使用基础字体的保留字体名 `Source`。
+衍生字体不得使用基础字体的保留字体名。
 """)
 
 SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
@@ -60,7 +61,7 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
   h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
   pre { background: #f6f6f6; padding: 1rem; overflow-x: auto; line-height: 1.5; }
   .ruler { color: #999; }
-  .box { white-space: pre; line-height: 1.2; }
+  .box { white-space: pre; line-height: 1.25; }
 </style>
 </head>
 <body>
@@ -87,11 +88,7 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 汉字汉字汉|字汉字汉字|汉字汉字汉|字汉字汉字|</pre>
 
 <h2>框线</h2>
-<div class="box">┌─────────┬─────────┐
-│ 雾栀      │ Wuzhi   │
-├─────────┼─────────┤
-│ ▁▂▃▄▅▆▇█ │ ░▒▓     │
-└─────────┴─────────┘</div>
+<div class="box">$box</div>
 </body>
 </html>
 """)
@@ -102,6 +99,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DIST_DIR / "release", help="输出目录")
     args = parser.parse_args()
 
+    check_box_lines()
     names = load_names()
     version = names["version"]
     staging = args.output / f"WuzhiMonoSC-{version}"
@@ -121,7 +119,8 @@ def main() -> None:
         README_TEMPLATE.substitute(version=version), encoding="utf-8"
     )
     (staging / "specimen.html").write_text(
-        SPECIMEN_TEMPLATE.substitute(version=version), encoding="utf-8"
+        SPECIMEN_TEMPLATE.substitute(version=version, box="\n".join(BOX_LINES)),
+        encoding="utf-8",
     )
 
     archive = args.output / f"WuzhiMonoSC-{version}.zip"

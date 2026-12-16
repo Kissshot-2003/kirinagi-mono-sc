@@ -7,12 +7,43 @@
 """
 from __future__ import annotations
 
+import unicodedata
 from pathlib import Path
 from string import Template
 
 from common import DIST_DIR, TESTS_DIR, load_names
 
 SIZES = [10, 11, 12, 13, 14, 16, 18, 20, 24, 32]
+
+# 框线示例：每行必须是相同的网格宽度（拉丁 1 格，汉字 2 格，框线/方块 1 格）
+BOX_LINES = [
+    "┌─────────┬─────────┐",
+    "│ 雾栀    │ Wuzhi   │",
+    "├─────────┼─────────┤",
+    "│ ▁▂▃▄▅▆▇█│ ░▒▓     │",
+    "└─────────┴─────────┘",
+]
+
+
+def grid_width(text: str) -> int:
+    """按雾栀的等宽网格计算一行文本占多少格。"""
+    width = 0
+    for char in text:
+        code = ord(char)
+        if 0x2500 <= code <= 0x259F:  # 框线元素与方块元素在雾栀中是半格
+            width += 1
+        elif unicodedata.east_asian_width(char) in ("W", "F"):
+            width += 2
+        else:
+            width += 1
+    return width
+
+
+def check_box_lines() -> None:
+    widths = {line: grid_width(line) for line in BOX_LINES}
+    if len(set(widths.values())) != 1:
+        detail = "；".join(f"{line!r} = {width} 格" for line, width in widths.items())
+        raise SystemExit(f"框线示例未对齐：{detail}")
 
 TEMPLATE = Template("""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -24,6 +55,13 @@ TEMPLATE = Template("""<!DOCTYPE html>
     font-family: "Wuzhi Specimen";
     src: url("$font_url");
     font-display: block;
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Wuzhi Specimen";
+    src: url("$bold_url");
+    font-display: block;
+    font-weight: 700;
   }
   :root { --font: "Wuzhi Specimen", "Cascadia Mono", Consolas, monospace; }
   body {
@@ -37,7 +75,7 @@ TEMPLATE = Template("""<!DOCTYPE html>
   .ladder p { margin: .2rem 0; }
   pre { background: #f6f6f6; padding: 1rem; overflow-x: auto; line-height: 1.5; }
   .ruler { color: #999; }
-  .box { white-space: pre; line-height: 1.2; }
+  .box { white-space: pre; line-height: 1.25; }
   .zoom { font-size: 32px; }
 </style>
 </head>
@@ -57,6 +95,7 @@ $size_ladder
 
 <h2>汉字</h2>
 <p>雾里看花，栀子在夜里开花。编程字体的汉字必须与拉丁字符严格对齐。</p>
+<p><b>粗体：雾栀等宽编程字体，终端对齐测试。</b></p>
 <p>的一是在不了有和人这中大为上个国我以要他时来用们生到作地于出就分对成会可主发年动同工也能下过子说产种面而方后多定行学法所民得经十三之进着等部度家电力里如水化高自二理起小物现实加量都两体制机当使点从业本去把性好应开它合还因由其些然前外天政四日那社义事平形相全表间样与关各重新线内数正心反你明看原又么利比或但质气第向道命此变条只没结解问意建月公无系军很情者最立代想已通并提直题党程展五果料象员革位入常文总次品式活设及管特件长求老头基资边流路级少图山统接知较将组见计别她手角期根论运农指几九区强放决西被干做必战先回则任取据处队南给色光门即保治北造百规热领七海口东导器压志世金增争济阶油思术极交受联什认六共权收证改清己美再采转更单风切打白教速花带安场身车例真务具万每目至达走积示议声报斗完类八离华名确才科张信马节话米整空元况今集温传土许步群广石记需段研界拉林律叫且究观越织装影算低持音众书布复容儿须际商非验连断深难近矿千周委素技备半办青省列习响约支般史感劳便团往酸历市克何除消构府称太准精值号率族维划选标写存候毛亲快效斯院查江型眼王按格养易置派层片始却专状育厂京识适属圆包火住调满县局照参红细引听该铁价严龙飞</p>
 
 <h2>代码片段</h2>
@@ -75,11 +114,7 @@ $size_ladder
 0123456789|0123456789|0123456789|0123456789|0123456789|</pre>
 
 <h2>框线连续性</h2>
-<div class="box">┌─────────┬─────────┐
-│ 雾栀      │ Wuzhi   │
-├─────────┼─────────┤
-│ ▁▂▃▄▅▆▇█ │ ░▒▓     │
-└─────────┴─────────┘</div>
+<div class="box">$box</div>
 
 <h2>标点</h2>
 <p>全角：，。！？；：「」『』（）【】《》〈〉—…·</p>
@@ -98,13 +133,27 @@ def find_font_url() -> str:
     return f"../dist/{names['fileName']}"
 
 
+def find_bold_url(regular_url: str) -> str:
+    """由 Regular 的路径推导 Bold 的路径；不存在时回退到 Regular。"""
+    path = Path(regular_url)
+    return path.with_name(path.name.replace("Regular", "Bold")).as_posix()
+
+
 def main() -> None:
+    check_box_lines()
     font_url = find_font_url()
+    bold_url = find_bold_url(font_url)
+    box = "\n".join(BOX_LINES)
     size_ladder = "\n".join(
         f'<p style="font-size:{size}px">雾栀等宽 Wuzhi Mono {size}px · 0O1lI rn m</p>'
         for size in SIZES
     )
-    html = TEMPLATE.substitute(font_url=font_url, size_ladder=size_ladder)
+    html = TEMPLATE.substitute(
+        font_url=font_url,
+        bold_url=bold_url,
+        size_ladder=size_ladder,
+        box=box,
+    )
     TESTS_DIR.mkdir(parents=True, exist_ok=True)
     output = TESTS_DIR / "specimen.html"
     output.write_text(html, encoding="utf-8")

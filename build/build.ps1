@@ -58,6 +58,9 @@ foreach ($style in $styles) {
     Invoke-Step "对齐框线（$name）" {
         python build/align_boxdrawing.py "dist/WuzhiMonoSC-$name.ttf"
     }
+    Invoke-Step "清理字形标志（$name）" {
+        python build/clean_glyf_flags.py "dist/WuzhiMonoSC-$name.ttf"
+    }
     Invoke-Step "校验（$name）" {
         python build/validate.py "dist/WuzhiMonoSC-$name.ttf"
     }

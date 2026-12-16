@@ -75,7 +75,8 @@ python build\audit_similarity.py
 │   ├── rename_font.py  # 家族名、字重、版权、中文本地化名
 │   ├── fix_metrics.py  # 垂直度量统一
 │   ├── align_boxdrawing.py # 框线/方块对齐行框
-│   ├── validate.py     # 结构、网格、框线、保留名校验
+│   ├── clean_glyf_flags.py # 清理不合规的 OVERLAP_SIMPLE 标志
+│   ├── validate.py     # 结构、网格、框线、保留名、字形标志校验
 │   ├── make_specimen.py# 浏览器样张
 │   ├── package_release.py # 发布包
 │   └── audit_similarity.py # 与本地字体的相似度对比
@@ -118,10 +119,12 @@ python build\audit_similarity.py
    hhea / OS/2 统一为 1000 / -250 / 0，写入 capHeight 735、xHeight 520。
 8. **框线对齐** `align_boxdrawing.py`
    U+2500–259F 整体平移 +35，使竖线覆盖行框。
-9. **校验** `validate.py`
-   UPM、步进、框线、保留字体名。
-10. **样张** `make_specimen.py`
-11. **打包** `package_release.py`
+9. **清理字形标志** `clean_glyf_flags.py`
+   只在每个简单字形的第一个点上保留 `OVERLAP_SIMPLE`，避免浏览器 OTS 校验拒绝。
+10. **校验** `validate.py`
+    UPM、步进、框线、字形标志、保留字体名。
+11. **样张** `make_specimen.py`
+12. **打包** `package_release.py`
 
 ## 7. 已确定的设计决策
 
@@ -141,11 +144,14 @@ python build\audit_similarity.py
 
 | 工具 | 检查内容 |
 |---|---|
-| `build/validate.py` | UPM 1000、ASCII 500、汉字/全角 1000、半角 500、框线覆盖行框、保留字体名 |
+| `build/validate.py` | UPM 1000、ASCII 500、汉字/全角 1000、半角 500、框线覆盖行框、OVERLAP_SIMPLE 标志、保留字体名 |
 | `tests/test_shaping.py` | HarfBuzz 实际整形：网格、混排、框线、8105 汉字逐一 1000 |
 | `build/audit_similarity.py` | 与 Sarasa、微软雅黑、SimHei、等线、SimSun、Consolas 的 IoU，以及 name 表来源污染 |
+| 浏览器加载（手工） | 本地 HTTP 服务 + Edge/Playwright：`FontFace.load()` 两个字重均应成功，`document.fonts` 状态为 loaded |
 
 当前两个字重均通过。
+
+浏览器验证小提示：无头浏览器直接打开 `file://` 无法加载本地字体（安全策略），需要先起一个本地 HTTP 服务，例如在项目根目录执行 `python -m http.server 8765 --bind 127.0.0.1`，再访问 `http://127.0.0.1:8765/tests/specimen.html`。
 
 ## 9. 许可证与合规
 
@@ -185,6 +191,9 @@ python build\audit_similarity.py
 - **Mac 平台名称记录**：旧记录含非 Mac Roman 字符会导致保存失败；`rename_font.py` 会丢弃旧 Mac 记录后重建核心英文名。
 - **控制台乱码**：PowerShell 的 GBK 控制台显示中文脚本输出会乱码，只是显示问题，文件内容是 UTF-8。
 - **GitHub 大文件下载慢**：用 `curl -C -` 断点续传，未来荧黑 64 MB 下载耗时较长。
+- **浏览器 OTS 拒绝字体**：合并后的 glyf 在多个点带上 `OVERLAP_SIMPLE`（bit 6），Chromium 报 `Bad glyph flag (101), bit 6 must be set to zero` 并拒绝加载。`clean_glyf_flags.py` 只在每个字形第一个点保留该位；`validate.py` 也加了对应检查。
+- **框线样张错位**：`make_specimen.py` 的框线示例列宽写错，且 `line-height: 1.2` 小于行框 1.25 导致竖线断开。已修正为 21 格对齐模板、`line-height: 1.25`，并加了 `check_box_lines()` 自动检查。
+- **样张 Bold 404**：Windows 路径 `str(Path)` 生成反斜杠，写进 CSS `url()` 会被转义。改用 `Path.as_posix()`。
 
 ## 13. Git 历史节点
 

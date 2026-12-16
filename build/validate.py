@@ -31,7 +31,7 @@ HALFWIDTH_RANGES = [
 
 # 用户可见的主字体名，不能出现基础字体的保留名
 PRIMARY_NAME_IDS = {1, 3, 4, 6, 16, 17}
-RESERVED_NAMES = ("Source", "Iosevka", "Noto")
+RESERVED_NAMES = ("Source", "Iosevka", "Noto", "Glow")
 MAX_REPORTED_WIDTH_ERRORS = 40
 
 
@@ -103,6 +103,28 @@ def check_box_drawing(font: TTFont) -> list[str]:
     return errors
 
 
+def check_glyf_flags(font: TTFont) -> list[str]:
+    """OVERLAP_SIMPLE（bit 6）只能出现在字形第一个点上，否则浏览器 OTS 会拒绝。"""
+    if "glyf" not in font:
+        return []
+    errors: list[str] = []
+    glyf = font["glyf"]
+    for name in font.getGlyphOrder():
+        glyph = glyf[name]
+        if glyph.numberOfContours <= 0:
+            continue
+        flags = glyph.flags
+        for index in range(1, len(flags)):
+            if flags[index] & 0x40:
+                errors.append(
+                    f"字形 {name} 第 {index} 个点带 OVERLAP_SIMPLE，浏览器 OTS 会拒绝字体"
+                )
+                break
+        if len(errors) >= 5:
+            break
+    return errors
+
+
 def check_names(font: TTFont, names: dict) -> list[str]:
     errors: list[str] = []
     name_table = font["name"]
@@ -158,6 +180,7 @@ def main() -> int:
         )
     errors += check_widths(font, metrics)
     errors += check_box_drawing(font)
+    errors += check_glyf_flags(font)
     errors += check_names(font, names)
 
     if errors:
