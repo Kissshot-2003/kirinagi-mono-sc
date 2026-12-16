@@ -151,6 +151,7 @@ python build\audit_similarity.py
 | `tests/test_shaping.py` | HarfBuzz 实际整形：网格、混排、框线、8105 汉字逐一 1000 |
 | `tests/test_browser_load.py` | Playwright + Edge：FontFace 加载、无 OTS 报错、16px 下网格等宽（需 `pip install -r requirements-dev.txt`） |
 | `tests/test_windows_gdi.ps1` | Windows GDI+ 私有加载：不安装系统，渲染样张并测量 10 拉丁 = 5 汉字 |
+| VS Code 1.126.0 真实安装（手工） | 临时安装到当前用户字体目录 → 隔离配置启动 → 编辑器字体计算值为 `Wuzhi Mono SC` 16px → 截图确认代码、中文、对齐标尺与框线；测试后已卸载清理 |
 | `build/audit_similarity.py` | 与 Sarasa、微软雅黑、SimHei、等线、SimSun、Consolas 的 IoU，以及 name 表来源污染 |
 | 浏览器加载（手工） | 本地 HTTP 服务 + Edge/Playwright：`FontFace.load()` 两个字重均应成功，`document.fonts` 状态为 loaded |
 
@@ -177,6 +178,7 @@ python build\audit_similarity.py
 - 只有 Regular/Bold，无 Italic、Medium、可变字重。
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
 - 字体名 `雾栀` / `Wuzhi` 尚未做官方商标检索。
+- VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
 
 ## 11. 下一步候选
 
@@ -217,8 +219,8 @@ python build\audit_similarity.py
 ## 14. 交接清单
 
 - [ ] 打开 `tests\specimen.html` 与各 `*-compare.html`，确认观感
-- [ ] 在 VS Code / Windows Terminal 安装字体，实测中英混排与框线
-- [ ] 决定骨架规则化是否采用网格 20
-- [ ] 做 `雾栀` / `Wuzhi` 商标检索
+- [x] VS Code 真实安装实测（已清理）；Windows Terminal 尚未实测
+- [x] 决定骨架规则化是否采用网格 20：已评估，不采用
+- [x] 做 `雾栀` / `Wuzhi` 名称检索（CNIPA 官方查询仍需人工）
 - [ ] 决定发布渠道与版本号
 - [ ] 阅读 `docs/design-brief.md` 与 `docs/audit-0.1.0.md`
