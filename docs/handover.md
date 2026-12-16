@@ -176,6 +176,7 @@ python build\audit_similarity.py
 - 汉字源的 OpenType 布局特性被丢弃（`GSUB/GPOS`），目前只有 Latin 侧特性。
 - 未做 CJK hinting；小字号清晰度依赖渲染器。
 - 只有 Regular/Bold，无 Italic、Medium、可变字重。
+- 不含编程连字：当前预编译 Iosevka 不把 `=>`、`!=`、`->` 等替换为连字（GSUB 的 `calt` 是语境变体，不是连字）；如需要需自行补 glyph 与 GSUB 规则。
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
 - 字体名 `雾栀` / `Wuzhi` 尚未做官方商标检索。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。

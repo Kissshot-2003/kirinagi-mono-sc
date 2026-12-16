@@ -66,3 +66,19 @@
 当前版本在**来源与许可证层面是干净的**：全部轮廓来自 OFL 授权字体，衍生字体合规，没有混入其他字体的数据。
 
 换用未来荧黑后，与 Sarasa 等思源系字体的相似度明显下降（0.968 → 0.828），原创性有所提升；但它依然是衍生设计，不是原创骨架。若要追求更强的原创性，下一步应是重画高频汉字的骨架与笔形，而不是继续做度量微调。
+
+## 7. 发布前复查（2026-12-16）
+
+复查项目与结果：
+
+- 仓库：工作区干净，最新提交包含全部修复；基础字体不入库，仓库体积很小。
+- 产物：`dist\` 两个字重与 `dist\release\WuzhiMonoSC-0.1.0.zip` 中的字体 SHA-256 一致；发布包内含最新字体、OFL、CREDITS、README、specimen。
+- 质量门全部通过：`validate.py`（Regular/Bold）、`tests\test_shaping.py`、`tests\test_browser_load.py`、`build\audit_similarity.py`。
+- 真实环境：VS Code 1.126.0 临时安装实测通过；Windows GDI+ 私有加载通过；浏览器 OTS 通过。
+- 文档修正：更新 README 的构建说明与设计描述、重写 `docs/roadmap.md`、更新 `tests/README.md`；记录 VS Code 行高与框线、默认包无编程连字等注意事项。
+
+遗留事项：
+
+- Windows Terminal 尚未实测。
+- 预编译 Iosevka 不含 `=>`/`!=` 等编程连字，属于当前版本的已知缺口。
+- CNIPA 官方商标检索需人工完成。

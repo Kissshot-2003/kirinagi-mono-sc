@@ -1,6 +1,6 @@
 # 雾栀（Wuzhi）等宽字体
 
-面向中文编程场景的开源免费等宽字体。拉丁字母、数字与符号采用几何化的等宽骨架；汉字为双宽设计，与拉丁部分共享同一套度量。
+面向中文编程场景的开源免费等宽字体。拉丁字母、数字与符号使用 Iosevka 的等宽骨架；汉字使用未来荧黑 Glow Sans SC 的几何化字形，经长宽比调整与曲线折线化处理，与拉丁部分共享同一套度量。
 
 - 英文家族名：`Wuzhi Mono SC`
 - 中文家族名：`雾栀等宽`
@@ -10,7 +10,7 @@
 ## 设计目标
 
 - **严格等宽网格**：拉丁步进 500，汉字与全角标点步进 1000（`unitsPerEm = 1000`）
-- **科技感来自细节**：方正骨架、切角、方形端点、均匀字怀，而不是夸张变形
+- **几何化气质**：Iosevka 的方正拉丁 + 未来荧黑的几何汉字；汉字按 x1.03 / y0.97 调整长宽比并做 tolerance 8 几何化
 - **编程可读性优先**：`0/O`、`1/l/I`、`rn/m` 可区分，框线字符跨格连续
 - **汉字基于开源字体重构**：遵守 OFL 保留字体名条款，衍生字体必须改名
 
@@ -22,7 +22,7 @@
 | 拉丁步进 | 500 | 等宽单元格 |
 | 汉字 / 全角步进 | 1000 | 必须等于 2 × 拉丁 |
 | 半角标点 | 500 | |
-| 汉字字面框 | 约 880 | 四周留白，可再调 |
+| 汉字墨宽 | 由字形决定 | 步进固定 1000 |
 
 具体数值在 [`config/metrics.json`](config/metrics.json)，设计原则在 [`docs/design-brief.md`](docs/design-brief.md)。
 
@@ -53,11 +53,11 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 一键构建：裁剪 → 轮廓转换 → 合并 → 改名 → 度量 → 校验 → 样张
+# 一键构建：裁剪 → 轮廓转换 → 长宽比 → 几何化 → 合并 → 改名 → 度量 → 框线对齐 → 清理标志 → 校验 → 样张 → 打包
 .\build\build.ps1
 ```
 
-脚本默认使用 `sources/latin/Iosevka-Regular.ttf` 与 `sources/cjk/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf`，字符集来自 `data/test-chars.txt`。产物在 `dist/`，样张在 `tests/specimen.html`。
+基础字体路径在 `build\build.ps1` 顶部的 `$latinSources` / `$cjkSources` 中配置：拉丁使用 `sources\latin\Iosevka-Regular.ttf` / `Iosevka-Bold.ttf`，汉字使用 `sources\cjk-glow\GlowSansSC-Normal-Book.otf` / `GlowSansSC-Normal-Bold.otf`。字符集来自 `data\general-standard-8105.txt` 与 `data\test-chars.txt`。产物在 `dist\`，发布包在 `dist\release\`，样张在 `tests\specimen.html`。
 
 ## 路线图
 
