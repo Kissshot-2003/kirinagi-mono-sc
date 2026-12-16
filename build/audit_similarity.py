@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 
 from common import ROOT
 
-OUR_FONT = ROOT / "dist" / "NebrigoMonoSC-Regular.ttf"
+OUR_FONT = ROOT / "dist" / "KirinagiMonoSC-Regular.ttf"
 
 CJK_SAMPLE = "中国永的一人大字体"
 LATIN_SAMPLE = "age m0O1lI"

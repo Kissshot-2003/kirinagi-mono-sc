@@ -3,8 +3,8 @@
 OFL 要求衍生字体不得使用基础字体的保留字体名，本脚本负责改名。
 
 用法：
-    python build/rename_font.py dist/merged.ttf -o dist/NebrigoMonoSC-Regular.ttf
-    python build/rename_font.py dist/merged-bold.ttf -o dist/NebrigoMonoSC-Bold.ttf --style Bold --style-zh 粗体 --postscript NebrigoMonoSC-Bold --weight-class 700
+    python build/rename_font.py dist/merged.ttf -o dist/KirinagiMonoSC-Regular.ttf
+    python build/rename_font.py dist/merged-bold.ttf -o dist/KirinagiMonoSC-Bold.ttf --style Bold --style-zh 粗体 --postscript KirinagiMonoSC-Bold --weight-class 700
 """
 from __future__ import annotations
 

@@ -1,12 +1,12 @@
 {
   "familyZh": "雾栀等宽",
-  "familyEn": "Nebrigo Mono SC",
-  "familyLatinOnly": "Nebrigo Mono",
+  "familyEn": "Kirinagi Mono SC",
+  "familyLatinOnly": "Kirinagi Mono",
   "subfamily": "Regular",
-  "postScriptName": "NebrigoMonoSC-Regular",
-  "fileName": "NebrigoMonoSC-Regular.ttf",
+  "postScriptName": "KirinagiMonoSC-Regular",
+  "fileName": "KirinagiMonoSC-Regular.ttf",
   "version": "0.1.0",
-  "vendorId": "NBRG",
+  "vendorId": "KRNG",
   "licenseUrl": "https://openfontlicense.org",
-  "copyright": "Copyright (c) 2026, Nebrigo (雾栀) Font Project. Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net), and Glow Sans, Copyright (c) 2020, Celestial Phineas, (c) 2021 Project Welai. Both are licensed under the SIL Open Font License, Version 1.1."
+  "copyright": "Copyright (c) 2026, Kirinagi (雾栀) Font Project. Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net), and Glow Sans, Copyright (c) 2020, Celestial Phineas, (c) 2021 Project Welai. Both are licensed under the SIL Open Font License, Version 1.1."
 }

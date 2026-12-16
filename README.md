@@ -1,8 +1,8 @@
-# 雾栀（Nebrigo）等宽字体
+# 雾栀（Kirinagi）等宽字体
 
 面向中文编程场景的开源免费等宽字体。拉丁字母、数字与符号使用 Iosevka 的等宽骨架；汉字使用未来荧黑 Glow Sans SC 的几何化字形，经长宽比调整与曲线折线化处理，与拉丁部分共享同一套度量。
 
-- 英文家族名：`Nebrigo Mono SC`
+- 英文家族名：`Kirinagi Mono SC`
 - 中文家族名：`雾栀等宽`
 - 许可证：SIL Open Font License 1.1，见 [`LICENSE`](LICENSE)
 - 当前状态：开发中（Regular / Bold 可构建，尚未发布）

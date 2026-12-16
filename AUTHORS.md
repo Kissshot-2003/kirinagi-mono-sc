@@ -2,7 +2,7 @@
 
 ## 项目
 
-- Nebrigo（雾栀）字体项目
+- Kirinagi（雾栀）字体项目
 
 ## 基础字体
 
@@ -13,7 +13,7 @@
 
 - 汉字使用 Book（Regular）与 Bold 两个字重
 - 未来荧黑本身基于思源黑体衍生，上游字形设计者包括 Ryoko NISHIZUKA、Paul D. Hunt 等
-- 衍生字体不使用基础字体的保留字体名，家族名为 `Nebrigo Mono SC` / `雾栀等宽`
+- 衍生字体不使用基础字体的保留字体名，家族名为 `Kirinagi Mono SC` / `雾栀等宽`
 - 基础字体的版权声明保留在字体的 name 表与 `LICENSE` 中
 - 下载地址与放置目录见 `sources/README.md`
 

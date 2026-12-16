@@ -12,7 +12,7 @@
 - [x] 网格校验、HarfBuzz 整形测试、浏览器加载测试、GDI+ 测试、VS Code 实测
 - [x] 汉字长宽比（x1.03/y0.97）与几何化（tolerance 8）
 - [x] 原创性与合规审核（见 `docs/audit-0.1.0.md`）
-- [x] 本地发布包 `dist/release/NebrigoMonoSC-0.1.0.zip`
+- [x] 本地发布包 `dist/release/KirinagiMonoSC-0.1.0.zip`
 - [x] CNIPA 官方商标检索：`NEBRIGO` 第 9、16、42 类无结果（用户 2026-12-16 检索）
 
 ## 待完成

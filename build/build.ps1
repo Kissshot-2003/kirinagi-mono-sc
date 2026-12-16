@@ -50,19 +50,19 @@ foreach ($style in $styles) {
         python build/merge_fonts.py --latin $latin --cjk "dist/cjk-$tag-styled.ttf" -o "dist/merged-$tag.ttf"
     }
     Invoke-Step "改名（$name）" {
-        python build/rename_font.py "dist/merged-$tag.ttf" -o "dist/NebrigoMonoSC-$name.ttf" --style $name --style-zh $($style.StyleZh) --postscript "NebrigoMonoSC-$name" --weight-class $($style.Weight)
+        python build/rename_font.py "dist/merged-$tag.ttf" -o "dist/KirinagiMonoSC-$name.ttf" --style $name --style-zh $($style.StyleZh) --postscript "KirinagiMonoSC-$name" --weight-class $($style.Weight)
     }
     Invoke-Step "统一度量（$name）" {
-        python build/fix_metrics.py "dist/NebrigoMonoSC-$name.ttf"
+        python build/fix_metrics.py "dist/KirinagiMonoSC-$name.ttf"
     }
     Invoke-Step "对齐框线（$name）" {
-        python build/align_boxdrawing.py "dist/NebrigoMonoSC-$name.ttf"
+        python build/align_boxdrawing.py "dist/KirinagiMonoSC-$name.ttf"
     }
     Invoke-Step "清理字形标志（$name）" {
-        python build/clean_glyf_flags.py "dist/NebrigoMonoSC-$name.ttf"
+        python build/clean_glyf_flags.py "dist/KirinagiMonoSC-$name.ttf"
     }
     Invoke-Step "校验（$name）" {
-        python build/validate.py "dist/NebrigoMonoSC-$name.ttf"
+        python build/validate.py "dist/KirinagiMonoSC-$name.ttf"
     }
 }
 
@@ -73,4 +73,4 @@ Invoke-Step '打包发布版' {
     python build/package_release.py
 }
 
-Write-Host '完成：dist\NebrigoMonoSC-Regular.ttf、dist\NebrigoMonoSC-Bold.ttf' -ForegroundColor Green
+Write-Host '完成：dist\KirinagiMonoSC-Regular.ttf、dist\KirinagiMonoSC-Bold.ttf' -ForegroundColor Green

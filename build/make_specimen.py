@@ -18,7 +18,7 @@ SIZES = [10, 11, 12, 13, 14, 16, 18, 20, 24, 32]
 # 框线示例：每行必须是相同的网格宽度（拉丁 1 格，汉字 2 格，框线/方块 1 格）
 BOX_LINES = [
     "┌─────────┬─────────┐",
-    "│ 雾栀    │ Nebrigo │",
+    "│ 雾栀    │ Kirinagi│",
     "├─────────┼─────────┤",
     "│ ▁▂▃▄▅▆▇█│ ░▒▓     │",
     "└─────────┴─────────┘",
@@ -53,18 +53,18 @@ TEMPLATE = Template("""<!DOCTYPE html>
 <link rel="icon" href="data:,">
 <style>
   @font-face {
-    font-family: "Nebrigo Specimen";
+    font-family: "Kirinagi Specimen";
     src: url("$font_url");
     font-display: block;
     font-weight: 400;
   }
   @font-face {
-    font-family: "Nebrigo Specimen";
+    font-family: "Kirinagi Specimen";
     src: url("$bold_url");
     font-display: block;
     font-weight: 700;
   }
-  :root { --font: "Nebrigo Specimen", "Cascadia Mono", Consolas, monospace; }
+  :root { --font: "Kirinagi Specimen", "Cascadia Mono", Consolas, monospace; }
   body {
     font-family: var(--font);
     margin: 2rem auto;
@@ -146,7 +146,7 @@ def main() -> None:
     bold_url = find_bold_url(font_url)
     box = "\n".join(BOX_LINES)
     size_ladder = "\n".join(
-        f'<p style="font-size:{size}px">雾栀等宽 Nebrigo Mono {size}px · 0O1lI rn m</p>'
+        f'<p style="font-size:{size}px">雾栀等宽 Kirinagi Mono {size}px · 0O1lI rn m</p>'
         for size in SIZES
     )
     html = TEMPLATE.substitute(

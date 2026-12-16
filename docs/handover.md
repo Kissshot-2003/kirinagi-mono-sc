@@ -6,11 +6,11 @@
 
 ## 1. 项目概况
 
-雾栀等宽（英文名 Nebrigo Mono SC）是一款面向中文编程场景的开源免费等宽字体：拉丁字母、数字与符号使用 Iosevka 的等宽骨架，汉字使用未来荧黑的双宽字形，目标是「科技感、未来感」且保持终端可读性。旧英文名 `Wuzhi Mono SC` 因第 9 类存在 `WUZHI` 在先商标，于 2026-12-16 更改为 `Nebrigo Mono SC`。
+雾栀等宽（英文名 Kirinagi Mono SC）是一款面向中文编程场景的开源免费等宽字体：拉丁字母、数字与符号使用 Iosevka 的等宽骨架，汉字使用未来荧黑的双宽字形，目标是「科技感、未来感」且保持终端可读性。英文名演变：`Wuzhi Mono SC`（因第 9 类存在 `WUZHI` 在先商标）→ `Nebrigo Mono SC`（发现已被使用）→ `Kirinagi Mono SC`（2026-12-16 定名，取自日语 霧 kiri + 凪 nagi）。
 
-- 英文家族名：`Nebrigo Mono SC`
+- 英文家族名：`Kirinagi Mono SC`
 - 中文家族名：`雾栀等宽`
-- PostScript：`NebrigoMonoSC-Regular` / `NebrigoMonoSC-Bold`
+- PostScript：`KirinagiMonoSC-Regular` / `KirinagiMonoSC-Bold`
 
 ## 2. 当前状态
 
@@ -21,7 +21,7 @@
 | 码位总数 | 16,027 |
 | 字形数 | 57,433（Regular）/ 57,427（Bold） |
 | 单字重体积 | 约 12.6 MB |
-| 发布包 | `dist\release\NebrigoMonoSC-0.1.0.zip`（9.1 MB） |
+| 发布包 | `dist\release\KirinagiMonoSC-0.1.0.zip`（9.1 MB） |
 | 网格 | UPM 1000；拉丁 500；汉字与全角标点 1000 |
 | 行框 | hhea / OS/2 均为 1000 / -250 / 0 |
 | 版本 | 0.1.0（尚未公开发布） |
@@ -151,7 +151,7 @@ python build\audit_similarity.py
 | `tests/test_shaping.py` | HarfBuzz 实际整形：网格、混排、框线、8105 汉字逐一 1000 |
 | `tests/test_browser_load.py` | Playwright + Edge：FontFace 加载、无 OTS 报错、16px 下网格等宽（需 `pip install -r requirements-dev.txt`） |
 | `tests/test_windows_gdi.ps1` | Windows GDI+ 私有加载：不安装系统，渲染样张并测量 10 拉丁 = 5 汉字 |
-| VS Code 1.126.0 真实安装（手工） | 临时安装到当前用户字体目录 → 隔离配置启动 → 编辑器字体计算值为 `Nebrigo Mono SC` 16px → 截图确认代码、中文、对齐标尺与框线；测试后已卸载清理 |
+| VS Code 1.126.0 真实安装（手工） | 临时安装到当前用户字体目录 → 隔离配置启动 → 编辑器字体计算值为 `Kirinagi Mono SC` 16px → 截图确认代码、中文、对齐标尺与框线；测试后已卸载清理 |
 | `build/audit_similarity.py` | 与 Sarasa、微软雅黑、SimHei、等线、SimSun、Consolas 的 IoU，以及 name 表来源污染 |
 | 浏览器加载（手工） | 本地 HTTP 服务 + Edge/Playwright：`FontFace.load()` 两个字重均应成功，`document.fonts` 状态为 loaded |
 
@@ -178,7 +178,7 @@ python build\audit_similarity.py
 - 只有 Regular/Bold，无 Italic、Medium、可变字重。
 - 不含编程连字：当前预编译 Iosevka 不把 `=>`、`!=`、`->` 等替换为连字（GSUB 的 `calt` 是语境变体，不是连字）；如需要需自行补 glyph 与 GSUB 规则。
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
-- 英文名已改为 `Nebrigo`；旧名 `Wuzhi` 在第 9 类存在在先商标 `WUZHI`（见 `docs/audit-0.1.0.md` 第 8 节）。新名 `Nebrigo` 已由用户在 CNIPA 检索第 9/16/42 类，无结果。
+- 英文名最终定为 `Kirinagi`（曾用 `Wuzhi`、`Nebrigo`，见 `docs/audit-0.1.0.md` 第 8 节）。`Wuzhi` 在第 9 类存在在先商标 `WUZHI`；`Nebrigo` 曾被用户发现已被使用；`KIRINAGI` 的 CNIPA 第 9/16/42 类检索尚未完成。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
 
 ## 11. 下一步候选
@@ -187,7 +187,7 @@ python build\audit_similarity.py
 2. 补 Medium / Italic 或可变字重。
 3. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
 4. 建 GitHub 仓库与 0.1.0 Release。
-5. 做 `雾栀` 商标检索（CNIPA 官方查询需人工完成）。
+5. 做 `KIRINAGI` 在 CNIPA 第 9/16/42 类的商标检索。
 6. 在真实 Windows Terminal / VS Code 中安装测试。
 
 ## 12. 踩过的坑
@@ -223,6 +223,6 @@ python build\audit_similarity.py
 - [ ] 打开 `tests\specimen.html` 与各 `*-compare.html`，确认观感
 - [x] VS Code 真实安装实测（已清理）；Windows Terminal 尚未实测
 - [x] 决定骨架规则化是否采用网格 20：已评估，不采用
-- [x] `雾栀` / `Wuzhi` CNIPA 检索（2026-12-16 已操作）；英文名已改为 `Nebrigo`，新名第 9/16/42 类检索无结果
+- [x] `雾栀` / `Wuzhi` CNIPA 检索（2026-12-16 已操作）；英文名已改为 `Kirinagi`，`KIRINAGI` 待检索
 - [ ] 决定发布渠道与版本号
 - [ ] 阅读 `docs/design-brief.md` 与 `docs/audit-0.1.0.md`

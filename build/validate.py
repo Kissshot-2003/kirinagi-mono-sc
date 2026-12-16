@@ -1,7 +1,7 @@
 """检查构建产物的度量、命名与网格对齐。
 
 用法：
-    python build/validate.py dist/NebrigoMonoSC-Regular.ttf
+    python build/validate.py dist/KirinagiMonoSC-Regular.ttf
 
 不传路径时自动检查 dist/ 下的第一个字体文件。
 """

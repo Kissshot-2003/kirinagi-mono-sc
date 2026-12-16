@@ -20,7 +20,7 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 CHARSET = ROOT / "data" / "general-standard-8105.txt"
-FONTS = ["NebrigoMonoSC-Regular.ttf", "NebrigoMonoSC-Bold.ttf"]
+FONTS = ["KirinagiMonoSC-Regular.ttf", "KirinagiMonoSC-Bold.ttf"]
 
 HALF = 500
 FULL = 1000

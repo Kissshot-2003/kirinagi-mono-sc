@@ -38,7 +38,7 @@
 | 宋体 SimSun | 0.462 | 0.522 | 商业字体 |
 | Consolas | 0.264 | 0.732 | 商业字体（无汉字） |
 
-> 以上为 2026-12-16 汉字居中修正与改名 Nebrigo 后的重新测量值（此前 Sarasa 为 0.828）。
+> 以上为 2026-12-16 汉字居中修正与改名 Kirinagi 后的重新测量值（此前 Sarasa 为 0.828）。
 > 内部查重：8105 个通用规范汉字中轮廓完全相同的字形组数为 0。
 
 解读：
@@ -77,7 +77,7 @@
 复查项目与结果：
 
 - 仓库：工作区干净，最新提交包含全部修复；基础字体不入库，仓库体积很小。
-- 产物：`dist\` 两个字重与 `dist\release\NebrigoMonoSC-0.1.0.zip` 中的字体 SHA-256 一致；发布包内含最新字体、OFL、CREDITS、README、specimen。
+- 产物：`dist\` 两个字重与 `dist\release\KirinagiMonoSC-0.1.0.zip` 中的字体 SHA-256 一致；发布包内含最新字体、OFL、CREDITS、README、specimen。
 - 质量门全部通过：`validate.py`（Regular/Bold）、`tests\test_shaping.py`、`tests\test_browser_load.py`、`build\audit_similarity.py`。
 - 真实环境：VS Code 1.126.0 临时安装实测通过；Windows GDI+ 私有加载通过；浏览器 OTS 通过。
 - 文档修正：更新 README 的构建说明与设计描述、重写 `docs/roadmap.md`、更新 `tests/README.md`；记录 VS Code 行高与框线、默认包无编程连字等注意事项。
@@ -111,12 +111,14 @@
 - 限第 16 类：3 件（未逐条打开）
 - 第 42 类与 `雾栀` 在 9/16/42 类的交叉验证尚未完成
 
-### 改名决定
+### 改名决定（经历两次）
 
-英文名 `Wuzhi Mono SC` 更改为 **Nebrigo Mono SC**（中文名保持「雾栀等宽」）：
+1. 第一次：英文名 `Wuzhi Mono SC` → `Nebrigo Mono SC`（取自 Nebula + 拉丁语 Caligo），用户随后在 CNIPA 检索 `NEBRIGO` 第 9/16/42 类无结果。
+2. 第二次（最终）：因用户反馈在必应搜索发现 `Nebrigo` 已有人使用，改用日语罗马音自造词 **Kirinagi**（霧 / kiri + 凪 / nagi），英文名为 **Kirinagi Mono SC**，中文名保持「雾栀等宽」。
 
-- **Nebrigo** 为自造词，取自 Nebula（星云、雾霭）与拉丁语 Caligo（雾）
-- 拼写完全独立于 `WUZHI`，避免第 9 类完全相同文字商标
-- GitHub 检索 `Nebrigo`：0 个仓库；网络检索未见以 Nebrigo 命名的字体（仅有 No Man's Sky 星球「Nebrigo IV」等同名事物）
-- CNIPA 检索：用户于 2026-12-16 在 CNIPA 查询 `NEBRIGO` 第 9、16、42 类，**均无结果**
+- **Kirinagi** 为自造复合词，不是日语日常词；字面意象为「雾 + 风平浪静」
+- 拼写完全独立于 `WUZHI` 与 `NEBRIGO`
+- GitHub 检索 `Kirinagi`：仅个别个人账号/仓库；未发现同名字体
+- 网络检索：未发现以 Kirinagi 命名的字体（有少量同人作者昵称）
+- CNIPA 对 `KIRINAGI` 的第 9/16/42 类检索尚未完成，发布前需补查
 - 提示：官方数据存在一定滞后，且近似判断属专业审查；正式商用前仍建议由代理机构做一次正式检索

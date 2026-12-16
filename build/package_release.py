@@ -14,23 +14,23 @@ from string import Template
 from common import DIST_DIR, ROOT, load_names
 from make_specimen import BOX_LINES, check_box_lines
 
-FONT_FILES = ["NebrigoMonoSC-Regular.ttf", "NebrigoMonoSC-Bold.ttf"]
+FONT_FILES = ["KirinagiMonoSC-Regular.ttf", "KirinagiMonoSC-Bold.ttf"]
 
-README_TEMPLATE = Template("""# 雾栀等宽 Nebrigo Mono SC $version
+README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 
 面向中文编程场景的开源免费等宽字体，覆盖拉丁字母、数字、符号与《通用规范汉字表》8105 个汉字。
 
 ## 包含文件
 
-- `NebrigoMonoSC-Regular.ttf`
-- `NebrigoMonoSC-Bold.ttf`
+- `KirinagiMonoSC-Regular.ttf`
+- `KirinagiMonoSC-Bold.ttf`
 - `OFL.txt`：SIL Open Font License 1.1
 - `CREDITS.md`：基础字体与版权说明
 - `specimen.html`：浏览器样张
 
 ## 规格
 
-- 家族名：Nebrigo Mono SC / 雾栀等宽
+- 家族名：Kirinagi Mono SC / 雾栀等宽
 - unitsPerEm：1000
 - 拉丁步进：500
 - 汉字与全角标点：1000（恰好两个单元格）
@@ -56,9 +56,9 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 <title>雾栀等宽 $version · 样张</title>
 <link rel="icon" href="data:,">
 <style>
-  @font-face { font-family: "Nebrigo"; src: url("NebrigoMonoSC-Regular.ttf"); }
-  @font-face { font-family: "Nebrigo"; src: url("NebrigoMonoSC-Bold.ttf"); font-weight: 700; }
-  body { font-family: "Nebrigo", "Cascadia Mono", Consolas, monospace; margin: 2rem auto; max-width: 64rem; padding: 0 1.5rem; line-height: 1.6; }
+  @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Regular.ttf"); }
+  @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Bold.ttf"); font-weight: 700; }
+  body { font-family: "Kirinagi", "Cascadia Mono", Consolas, monospace; margin: 2rem auto; max-width: 64rem; padding: 0 1.5rem; line-height: 1.6; }
   h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
   pre { background: #f6f6f6; padding: 1rem; overflow-x: auto; line-height: 1.5; }
   .ruler { color: #999; }
@@ -67,10 +67,10 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 </head>
 <body>
 <h1>雾栀等宽 · $version</h1>
-<p>Nebrigo Mono SC Regular / Bold</p>
+<p>Kirinagi Mono SC Regular / Bold</p>
 
 <h2>字形与混排</h2>
-<p style="font-size:14px">雾栀等宽 Nebrigo Mono：编程字体 must align 终端 grid 0123。</p>
+<p style="font-size:14px">雾栀等宽 Kirinagi Mono：编程字体 must align 终端 grid 0123。</p>
 <p style="font-size:24px">永字八法：口日目田国。The quick brown fox.</p>
 <p style="font-size:32px"><b>粗体</b> 与常规字重 0O 1lI rn m</p>
 
@@ -103,7 +103,7 @@ def main() -> None:
     check_box_lines()
     names = load_names()
     version = names["version"]
-    staging = args.output / f"NebrigoMonoSC-{version}"
+    staging = args.output / f"KirinagiMonoSC-{version}"
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
@@ -124,7 +124,7 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    archive = args.output / f"NebrigoMonoSC-{version}.zip"
+    archive = args.output / f"KirinagiMonoSC-{version}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
         for path in sorted(staging.rglob("*")):
             if path.is_file():
