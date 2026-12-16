@@ -103,6 +103,29 @@ def check_box_drawing(font: TTFont) -> list[str]:
     return errors
 
 
+def check_cjk_centering(font: TTFont) -> list[str]:
+    """汉字的 hmtx 左侧边距必须等于 xMin，否则渲染器会二次偏移导致整体不居中。"""
+    if "glyf" not in font:
+        return []
+    errors: list[str] = []
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    cmap = font.getBestCmap() or {}
+    for codepoint, glyph_name in sorted(cmap.items()):
+        if not (0x3400 <= codepoint <= 0x4DBF or 0x4E00 <= codepoint <= 0x9FFF):
+            continue
+        glyph = glyf[glyph_name]
+        if glyph.numberOfContours <= 0:
+            continue
+        if hmtx[glyph_name][1] != glyph.xMin:
+            errors.append(
+                f"汉字 {glyph_name} 的 hmtx lsb={hmtx[glyph_name][1]} 与 xMin={glyph.xMin} 不一致"
+            )
+            if len(errors) >= 5:
+                break
+    return errors
+
+
 def check_glyf_flags(font: TTFont) -> list[str]:
     """OVERLAP_SIMPLE（bit 6）只能出现在字形第一个点上，否则浏览器 OTS 会拒绝。"""
     if "glyf" not in font:
@@ -180,6 +203,7 @@ def main() -> int:
         )
     errors += check_widths(font, metrics)
     errors += check_box_drawing(font)
+    errors += check_cjk_centering(font)
     errors += check_glyf_flags(font)
     errors += check_names(font, names)
 

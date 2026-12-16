@@ -202,6 +202,7 @@ python build\audit_similarity.py
 - **浏览器 OTS 拒绝字体**：合并后的 glyf 在多个点带上 `OVERLAP_SIMPLE`（bit 6），Chromium 报 `Bad glyph flag (101), bit 6 must be set to zero` 并拒绝加载。`clean_glyf_flags.py` 只在每个字形第一个点保留该位；`validate.py` 也加了对应检查。
 - **框线样张错位**：`make_specimen.py` 的框线示例列宽写错，且 `line-height: 1.2` 小于行框 1.25 导致竖线断开。已修正为 21 格对齐模板、`line-height: 1.25`，并加了 `check_box_lines()` 自动检查。
 - **样张 Bold 404**：Windows 路径 `str(Path)` 生成反斜杠，写进 CSS `url()` 会被转义。改用 `Path.as_posix()`。
+- **汉字整体右移 12 单位**：`scale_glyphs.py` 变换轮廓后未更新 `hmtx` 的 lsb，导致后续折线化读取时被二次偏移。已同步 `hmtx` 的 lsb，并在 `validate.py` 检查所有汉字 lsb == xMin。
 
 ## 13. Git 历史节点
 

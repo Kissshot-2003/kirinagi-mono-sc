@@ -76,6 +76,9 @@ def main() -> None:
 
     for name, glyph in results.items():
         glyf[name] = glyph
+        # 缩放后同步更新 hmtx 的左侧边距，否则 glyphSet 会按旧 lsb 偏移绘制
+        advance, _ = hmtx[name]
+        hmtx[name] = (advance, glyph.xMin)
 
     if hasattr(font["maxp"], "recalc"):
         font["maxp"].recalc(font)
