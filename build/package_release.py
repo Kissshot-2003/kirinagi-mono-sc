@@ -54,6 +54,7 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>雾栀等宽 $version · 样张</title>
+<link rel="icon" href="data:,">
 <style>
   @font-face { font-family: "Wuzhi"; src: url("WuzhiMonoSC-Regular.ttf"); }
   @font-face { font-family: "Wuzhi"; src: url("WuzhiMonoSC-Bold.ttf"); font-weight: 700; }

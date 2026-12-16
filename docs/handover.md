@@ -55,6 +55,9 @@ pip install -r requirements.txt
 # 整形测试
 python tests\test_shaping.py
 
+# 浏览器加载与网格测试（需先 pip install -r requirements-dev.txt）
+python tests\test_browser_load.py
+
 # 相似度与来源审核
 python build\audit_similarity.py
 ```
@@ -146,6 +149,7 @@ python build\audit_similarity.py
 |---|---|
 | `build/validate.py` | UPM 1000、ASCII 500、汉字/全角 1000、半角 500、框线覆盖行框、OVERLAP_SIMPLE 标志、保留字体名 |
 | `tests/test_shaping.py` | HarfBuzz 实际整形：网格、混排、框线、8105 汉字逐一 1000 |
+| `tests/test_browser_load.py` | Playwright + Edge：FontFace 加载、无 OTS 报错、16px 下网格等宽（需 `pip install -r requirements-dev.txt`） |
 | `build/audit_similarity.py` | 与 Sarasa、微软雅黑、SimHei、等线、SimSun、Consolas 的 IoU，以及 name 表来源污染 |
 | 浏览器加载（手工） | 本地 HTTP 服务 + Edge/Playwright：`FontFace.load()` 两个字重均应成功，`document.fonts` 状态为 loaded |
 

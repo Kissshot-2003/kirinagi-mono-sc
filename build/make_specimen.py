@@ -50,6 +50,7 @@ TEMPLATE = Template("""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>雾栀等宽 · 样张</title>
+<link rel="icon" href="data:,">
 <style>
   @font-face {
     font-family: "Wuzhi Specimen";
