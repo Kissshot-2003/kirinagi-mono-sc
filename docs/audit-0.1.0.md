@@ -11,7 +11,7 @@
 
 - 构建过程只使用了上述两款基础字体（`build/build.ps1`），没有引入其他字形。
 - 未来荧黑本身基于思源黑体衍生，上游字形设计者包括 Ryoko NISHIZUKA、Paul D. Hunt 等，已在 `AUTHORS.md` 中致谢。
-- 名称表检查：未出现 `Sarasa`、`Luocheng`、`Microsoft`、`Apple`、`Google`、`Glow` 等字体或厂商名。
+- 名称表检查：未出现 `Sarasa`、`Microsoft`、`Apple`、`Google`、`Glow` 等字体或厂商名。
 - 版权声明保留在字体 name 表（nameID 0）中，同时随发布包附带 `OFL.txt` 与 `CREDITS.md`。
 
 ## 2. 许可证合规
@@ -31,7 +31,6 @@
 | 对比字体 | 汉字 IoU | 拉丁 IoU | 性质 |
 |---|---|---|---|
 | Sarasa Mono SC | 0.833 | 1.000 | 开源，Iosevka + 思源黑体 |
-| 洛橙等宽 | 0.833 | 0.994 | 基于 Sarasa 的衍生字体 |
 | 微软雅黑 | 0.730 | 0.676 | 商业字体 |
 | 黑体 SimHei | 0.732 | 0.621 | 商业字体 |
 | 等线 DengXian | 0.628 | 0.530 | 商业字体 |
@@ -120,7 +119,7 @@
 | 不暗示基础字体作者背书 | 通过 | README/文档仅作来源说明与致谢；未使用「官方」「推荐」等暗示背书的表述 |
 | 基础字体二进制不入库 | 通过 | `sources/` 下字体与压缩包被 `.gitignore` 忽略，Git 历史中也无字体二进制；发布包不含基础字体文件 |
 | 无 IBM Plex Mono 混入 | 通过 | 当前成品 0 个 `plex.*` 字形；nameID 257–275 已清除，三个字重的 name 表仅保留 nameID 0–17，不再含任何其他字体名 |
-| 旧名称清理 | 通过 | 发布包文本中无 `Wuzhi`、`Nebrigo`、`WUZHI`、`NEBRIGO`、`Luocheng` 残留 |
+| 旧名称清理 | 通过 | 发布包文本中无 `Wuzhi`、`Nebrigo`、`WUZHI`、`NEBRIGO` 残留 |
 
 ### 11.2 风险清单
 
@@ -132,7 +131,7 @@
 | 商标近似/跨类保护 | 低 | 「云雾栀栀」等商标在食品饮料类，非驰名商标跨类保护可能性低；英文 `Kirinagi` 与 `Kirani`/`Kirana` 等拼写差异明显 | 正式商用前请代理机构做近似检索 |
 | 保留字体名被修改版冒用 | 已缓解 | 此前未声明 RFN，他人可对字体做修改后继续以「Kirinagi / 雾栀」为主名称分发；现已声明 RFN | 保持 `LICENSE` 与 nameID 0 中的 RFN 声明一致；下游申请授权时书面留档 |
 | 名称表残留其他字体名（nameID 257–275） | 已解决（2026-12-17） | 已在 `rename_font.py` 中清除 nameID 257–275；三个字重 name 表仅保留 0–17，GSUB `ss01`–`ss20` 特性保留；`validate.py` 已加入 nameID ≥ 256 的检查 | 无需处理 |
-| 仍属衍生设计 | 低（已披露） | 汉字来自未来荧黑（上游思源黑体），拉丁来自 Iosevka；均为 OFL，合法；与 Sarasa/洛橙相似度较高源于同源 | 已在 `README.md`、`AUTHORS.md`、`docs/audit-0.1.0.md` 如实披露；不要宣称汉字骨架为完全原创 |
+| 仍属衍生设计 | 低（已披露） | 汉字来自未来荧黑（上游思源黑体），拉丁来自 Iosevka；均为 OFL，合法；与 Sarasa 相似度较高源于同源 | 已在 `README.md`、`AUTHORS.md`、`docs/audit-0.1.0.md` 如实披露；不要宣称汉字骨架为完全原创 |
 | 版权署名使用项目名而非真实姓名 | 低 | 当前版权人为 `Kirinagi (雾栀) Font Project`；开源发布可行，但维权、商标申请或软著登记时需真实主体 | 如需商业维权或注册，补充真实姓名/公司主体；可考虑计算机软件著作权登记（非强制） |
 | 字体内 GSUB/GPOS 继承自 Iosevka | 低 | OFL 允许修改与再分发，保留 GSUB/GPOS 不构成额外风险；对应 nameID 257–275 已清除，特性仍可正常调用 | 无需处理 |
 | 以后合并 IBM Plex Mono 的潜在义务 | 提示 | 本仓库未使用 Plex 数据；若将来采用另一会话的 `merge_plex.py`，需遵守 Plex 的 OFL：主字体名不得含 `Plex`、整体 OFL、保留 IBM 版权与许可证、不得暗示 IBM 背书 | 合并前单独审核；不要使用 `Wuzhi Plex` 等名称 |

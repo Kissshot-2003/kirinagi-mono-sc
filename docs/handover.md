@@ -162,7 +162,6 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 | 对比字体 | 汉字 | 拉丁 |
 |---|---:|---:|
 | Sarasa Mono SC | 0.833 | 1.000 |
-| 洛橙等宽 | 0.833 | 0.994 |
 | 微软雅黑 | 0.730 | 0.676 |
 | 黑体 SimHei | 0.732 | 0.621 |
 | 等线 DengXian | 0.628 | 0.530 |

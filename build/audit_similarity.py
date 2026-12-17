@@ -22,7 +22,6 @@ LATIN_SAMPLE = "age m0O1lI"
 
 CANDIDATES = [
     ("Sarasa Mono SC", Path(r"C:\Users\karl2\WorkBuddy\2026-12-15-18-45-43\font-work\src\SarasaMonoSC-Regular.ttf"), 0),
-    ("洛橙等宽", Path(r"C:\Users\karl2\WorkBuddy\2026-12-15-18-45-43\font-work\dist\LuochengMono-Regular.ttf"), 0),
     ("微软雅黑", Path(r"C:\Windows\Fonts\msyh.ttc"), 0),
     ("等线", Path(r"C:\Windows\Fonts\Deng.ttf"), 0),
     ("黑体 SimHei", Path(r"C:\Windows\Fonts\simhei.ttf"), 0),
@@ -31,7 +30,7 @@ CANDIDATES = [
 ]
 
 # 不应出现在 name 表中的其他字体/厂商名（Adobe 等基础字体版权方除外）
-NAME_BLACKLIST = ["Sarasa", "Luocheng", "Microsoft", "Apple", "Google", "Glow", "Wuzhi"]
+NAME_BLACKLIST = ["Sarasa", "Microsoft", "Apple", "Google", "Glow", "Wuzhi"]
 
 SIZE = 256
 NORMALIZED = 128
