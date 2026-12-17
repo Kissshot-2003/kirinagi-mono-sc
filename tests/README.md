@@ -5,6 +5,7 @@
 - `tests/test_shaping.py`：HarfBuzz 整形测试（网格、混排、框线、8105 汉字）
 - `tests/test_browser_load.py`：Playwright + Edge 真实加载与网格检查（需 `requirements-dev.txt`）
 - `tests/test_windows_gdi.ps1`：Windows GDI+ 私有加载与渲染，不改系统字体
+- `tests/test_windows_terminal.ps1`：Windows Terminal 真实安装实测（临时安装字体 + 独立 WT 片段 + 截图，结束后自动清理，不改用户 `settings.json`）
 - `build/validate.py`：结构、度量、框线、字形标志与命名检查
 
 样张与对比页（浏览器打开，需先构建，字体从 `dist/` 加载）：

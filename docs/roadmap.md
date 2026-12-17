@@ -1,6 +1,6 @@
 # 路线图
 
-> 更新：2026-12-16
+> 更新：2026-12-17
 
 ## 已完成
 
@@ -15,6 +15,7 @@
 - [x] 本地发布包 `dist/release/KirinagiMonoSC-0.1.0.zip`
 - [x] `雾栀` / `WUZHI` CNIPA 检索（2026-12-16）；`NEBRIGO` 第 9/16/42 类无结果但已弃用
 - [x] 高频偏旁切角试验（10 偏旁 × 100 字，见 `tests/radical-compare.html`）
+- [x] Windows Terminal 1.25 真实安装实测（16px 网格对齐、Bold、框线正常，见 `tests/test_windows_terminal.ps1`）
 
 ## 待完成
 
@@ -23,6 +24,5 @@
 - [ ] 小字号 hinting 与灰度测试
 - [ ] Medium / Italic 或可变字重
 - [ ] `KIRINAGI` CNIPA 第 9、16、42 类检索
-- [ ] Windows Terminal 真实安装实测
 - [ ] 发布到 GitHub 并建立 0.1.0 Release
 - [ ] 若需要更强原创性：手工重画高频字骨架

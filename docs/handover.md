@@ -1,6 +1,6 @@
 # 雾栀等宽（Kirinagi Mono SC）交接文档
 
-> 更新：2026-12-16
+> 更新：2026-12-17
 > 仓库：`C:\通用工程\雾栀字体`
 > 许可证：SIL Open Font License 1.1
 
@@ -36,7 +36,7 @@
 | 发布包 | `dist\release\KirinagiMonoSC-0.1.0.zip`（9.1 MB） |
 | 网格 | UPM 1000；拉丁 500；汉字与全角标点 1000 |
 | 行框 | hhea / OS/2 均为 1000 / -250 / 0 |
-| 仓库状态 | 工作区干净，最新提交 `1a4a45a` |
+| 仓库状态 | 工作区干净（最新提交见 `git log -1`） |
 
 ## 3. 环境依赖
 
@@ -179,6 +179,7 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 | `tests/test_shaping.py` | HarfBuzz 实际整形：网格、混排、框线、8105 汉字逐一 1000 |
 | `tests/test_browser_load.py` | Playwright + Edge：FontFace 加载、无 OTS 报错、16px 下网格等宽（需 `pip install -r requirements-dev.txt`） |
 | `tests/test_windows_gdi.ps1` | Windows GDI+ 私有加载：不安装系统，渲染样张并测量 10 拉丁 = 5 汉字 |
+| `tests/test_windows_terminal.ps1` | Windows Terminal 1.25 真实安装：临时安装字体 + 独立 WT 片段（不改 `settings.json`）→ 16px 渲染截图 → 自动清理；实测拉丁/汉字/框线列对齐、Bold 字重、彩色与制表符正常 |
 | `build/audit_similarity.py` | 与 Sarasa、微软雅黑、SimHei、等线、SimSun、Consolas 的 IoU，以及 name 表来源污染 |
 | VS Code 1.126.0 真实安装（手工） | 临时安装到当前用户字体目录 → 隔离配置启动 → 编辑器字体计算值为 `Kirinagi Mono SC` 16px → 截图确认渲染；测试后已卸载清理 |
 
@@ -219,18 +220,17 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
 - `KIRINAGI` 尚未做 CNIPA 第 9/16/42 类检索。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
-- Windows Terminal 尚未实测。
+- Windows Terminal 1.25.3131.0 实测通过：16px 下 10 拉丁 = 5 汉字列对齐，Bold、彩色、框线、制表符正常；样张截图见 `C:\Users\karl2\AppData\Local\Temp\opencode\kirinagi-wt-sample.png`。测试脚本已自动清理临时安装与片段。
 
 ## 11. 下一步候选
 
 1. 做 `KIRINAGI` 在 CNIPA 第 9/16/42 类的商标检索。
-2. 在 Windows Terminal 中做一次真实安装实测。
-3. 建 GitHub 仓库并发布 0.1.0 Release。
-4. 若需更强原创性：将偏旁切角试验扩展为整套左偏旁笔形重设计，或手工重画高频字骨架。
-5. 补 Medium / Italic 或可变字重。
-6. 编程连字（如需要自行补 glyph 与 GSUB 规则）。
-7. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
-8. 小字号 hinting 与灰度测试。
+2. 建 GitHub 仓库并发布 0.1.0 Release。
+3. 若需更强原创性：将偏旁切角试验扩展为整套左偏旁笔形重设计，或手工重画高频字骨架。
+4. 补 Medium / Italic 或可变字重。
+5. 编程连字（如需要自行补 glyph 与 GSUB 规则）。
+6. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
+7. 小字号 hinting 与灰度测试。
 
 ## 12. 踩过的坑
 
@@ -247,6 +247,8 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - **汉字整体右移 12 单位**：`scale_glyphs.py` 变换轮廓后未更新 `hmtx` 的 lsb，导致后续折线化读取时被二次偏移。已同步 `hmtx` 的 lsb，并在 `validate.py` 检查所有汉字 lsb == xMin。
 - **对比页空白**：用 PowerShell 双引号 here-string 写 Python 脚本时，`$faces` 等被 PowerShell 提前展开导致 HTML 为空。已用独立脚本重新生成对比页。
 - **GDI+ 测试输出路径非法**：`System.Drawing.Bitmap.Save` 在目录不存在时抛 “A generic error occurred in GDI+”，属于输出路径问题，不是字体问题。
+- **Windows Terminal 片段不生效**：运行中的 WT 只在设置重载时重新读取 `Fragments`；写入片段后需触碰 `settings.json` 的修改时间（不改内容）等待约 2.5 秒再启动，且 `wt --profile` 含空格的配置名要整体加引号。
+- **Windows PowerShell 5.1 读取无 BOM 的 UTF-8 脚本**：会把中文按 GBK 解析导致样张乱码和引号错乱；`test_windows_terminal.ps1` 生成的临时样张脚本改用 `utf8BOM` 写入。
 
 ## 13. Git 历史节点
 
@@ -275,7 +277,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 ## 14. 交接清单
 
 - [ ] 打开 `tests\specimen.html` 与 `tests\radical-compare.html`，确认观感
-- [x] VS Code 真实安装实测（已清理）；Windows Terminal 尚未实测
+- [x] VS Code 真实安装实测（已清理）；Windows Terminal 1.25 真实安装实测通过（`tests\test_windows_terminal.ps1`，已清理）
 - [x] 决定骨架规则化是否采用网格 20：已评估，不采用
 - [x] `雾栀` / `Wuzhi` CNIPA 检索（2026-12-16 已操作）
 - [x] 英文名最终定为 `Kirinagi`；`NEBRIGO` 已弃用
