@@ -11,7 +11,7 @@
 | 拉丁骨架 | Iosevka | 34.9.2 | Copyright 2015-2026, Renzhi Li（Belleve Invis）。SIL OFL 1.1 |
 | 汉字骨架 | 未来荧黑 Glow Sans SC Normal | 0.93 | Copyright (c) 2020, Celestial Phineas；(c) 2021 Project Welai。SIL OFL 1.1 |
 
-- 汉字使用 Book（Regular）与 Bold 两个字重
+- 汉字使用 Book（Regular）、Medium 与 Bold 三个字重
 - 未来荧黑本身基于思源黑体衍生，上游字形设计者包括 Ryoko NISHIZUKA、Paul D. Hunt 等
 - 衍生字体不使用基础字体的保留字体名，家族名为 `Kirinagi Mono SC` / `雾栀等宽`
 - 基础字体的版权声明保留在字体的 name 表与 `LICENSE` 中

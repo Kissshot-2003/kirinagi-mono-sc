@@ -5,7 +5,7 @@
     python tests/test_browser_load.py
 
 检查：
-- Regular / Bold 都能通过浏览器的 OTS 校验并成功加载（FontFace.load）
+- Regular / Medium / Bold 都能通过浏览器的 OTS 校验并成功加载（FontFace.load）
 - 没有 OTS / 字体解码报错
 - 16px 下 10 个拉丁字符、5 个汉字、10 个框线字符宽度完全相等
 """
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 FONTS = {
     "Regular": "KirinagiMonoSC-Regular.ttf",
+    "Medium": "KirinagiMonoSC-Medium.ttf",
     "Bold": "KirinagiMonoSC-Bold.ttf",
 }
 EDGE_CANDIDATES = [

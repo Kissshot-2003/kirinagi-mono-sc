@@ -66,7 +66,7 @@
 | 未来荧黑 Regular | 62 |
 | 未来荧黑 Medium | 94 |
 
-- 采用 Book 作为 Regular、Bold 作为 Bold
+- 采用 Book 作为 Regular、Bold 作为 Bold；Medium 采用「Iosevka Medium + 未来荧黑 Normal Medium」配对（2026-12-17 加入，墨迹/字比 0.46，与 Regular 0.47、Bold 0.49 一致；OS/2 usWeightClass=500，fsSelection 不置 Bold/Regular 位）
 - 几何化偏差降到 `--tolerance 8`，保留未来荧黑的几何曲线
 - 与 Sarasa Mono SC 的汉字 IoU 从 0.968 降到 0.828
 

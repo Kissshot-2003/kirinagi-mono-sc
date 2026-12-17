@@ -7,7 +7,7 @@
 | 部分 | 来源 | 许可证 |
 |---|---|---|
 | 拉丁、符号、框线 | Iosevka 34.9.2（Renzhi Li / Belleve Invis） | SIL OFL 1.1 |
-| 汉字、全角标点 | 未来荧黑 Glow Sans SC Normal 0.93（Celestial Phineas / Project Welai），使用 Book 与 Bold | SIL OFL 1.1 |
+| 汉字、全角标点 | 未来荧黑 Glow Sans SC Normal 0.93（Celestial Phineas / Project Welai），使用 Book、Medium 与 Bold | SIL OFL 1.1 |
 
 - 构建过程只使用了上述两款基础字体（`build/build.ps1`），没有引入其他字形。
 - 未来荧黑本身基于思源黑体衍生，上游字形设计者包括 Ryoko NISHIZUKA、Paul D. Hunt 等，已在 `AUTHORS.md` 中致谢。
@@ -46,7 +46,7 @@
 - 切换到未来荧黑后，与 Sarasa 的汉字相似度从 0.968 降到 **0.828**，与商业黑体（0.62–0.74）处于同一区间，不再明显偏向某个同源字体。
 - 拉丁部分仍是 Iosevka，与 Sarasa 的拉丁完全一致（0.994–1.000），这是同为 OFL 拉丁骨架的预期结果。
 - 与宋体、Consolas 的差异明显，说明不是跨字体的拼合。
-- 浏览器兼容性：Chromium 的 OTS 校验通过（已修复合并后 `OVERLAP_SIMPLE` 标志不合规的问题），Regular 与 Bold 均可在浏览器中加载。
+- 浏览器兼容性：Chromium 的 OTS 校验通过（已修复合并后 `OVERLAP_SIMPLE` 标志不合规的问题），Regular、Medium 与 Bold 均可在浏览器中加载。
 
 ## 4. 名称检查
 
@@ -77,16 +77,23 @@
 复查项目与结果：
 
 - 仓库：工作区干净，最新提交包含全部修复；基础字体不入库，仓库体积很小。
-- 产物：`dist\` 两个字重与 `dist\release\KirinagiMonoSC-0.1.0.zip` 中的字体 SHA-256 一致；发布包内含最新字体、OFL、CREDITS、README、specimen。
-- 质量门全部通过：`validate.py`（Regular/Bold）、`tests\test_shaping.py`、`tests\test_browser_load.py`、`build\audit_similarity.py`。
-- 真实环境：VS Code 1.126.0 临时安装实测通过；Windows GDI+ 私有加载通过；浏览器 OTS 通过。
+- 产物：`dist\` 三个字重与 `dist\release\KirinagiMonoSC-0.1.0.zip` 中的字体 SHA-256 一致；发布包内含最新字体、OFL、CREDITS、README、specimen。
+- 质量门全部通过：`validate.py`（Regular/Medium/Bold）、`tests\test_shaping.py`、`tests\test_browser_load.py`、`build\audit_similarity.py`。
+- 真实环境：VS Code 1.126.0 临时安装实测通过；Windows Terminal 1.25 临时安装实测通过（`tests\test_windows_terminal.ps1`）；Windows GDI+ 私有加载通过；浏览器 OTS 通过。
 - 文档修正：更新 README 的构建说明与设计描述、重写 `docs/roadmap.md`、更新 `tests/README.md`；记录 VS Code 行高与框线、默认包无编程连字等注意事项。
 
 遗留事项：
 
-- Windows Terminal 尚未实测。
+- Windows Terminal 已实测（2026-12-17）。
 - 预编译 Iosevka 不含 `=>`/`!=` 等编程连字，属于当前版本的已知缺口。
 - CNIPA 官方商标检索需人工完成。
+
+## 9. 增补：Medium 字重（2026-12-17）
+
+- 来源：Iosevka 34.9.2 `Iosevka-Medium.ttf` + 未来荧黑 0.93 `GlowSansSC-Normal-Medium.otf`，仍为 OFL 1.1，不引入新来源。
+- 元数据：`Kirinagi Mono SC Medium` / `雾栀等宽 中等`，PostScript 名 `KirinagiMonoSC-Medium`，`usWeightClass=500`，`fsSelection` 不置 Bold/Regular 位，`macStyle=0`。
+- 网格与结构：57,433 字形、16,027 码位；Latin 500 / CJK 1000；`validate.py`、`test_shaping.py`、`test_browser_load.py` 三个字重全部通过。
+- 发布包已更新为包含 Regular / Medium / Bold 三个字重（`KirinagiMonoSC-0.1.0.zip`，13.6 MB）。
 
 ## 8. CNIPA 商标检索与改名决定（2026-12-16）
 

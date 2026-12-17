@@ -6,15 +6,18 @@ Set-Location $root
 # 基础字体来源：换基底时只需改这里
 $latinSources = @{
     Regular = 'sources\latin\Iosevka-Regular.ttf'
+    Medium  = 'sources\latin\Iosevka-Medium.ttf'
     Bold    = 'sources\latin\Iosevka-Bold.ttf'
 }
 $cjkSources = @{
     Regular = 'sources\cjk-glow\GlowSansSC-Normal-Book.otf'
+    Medium  = 'sources\cjk-glow\GlowSansSC-Normal-Medium.otf'
     Bold    = 'sources\cjk-glow\GlowSansSC-Normal-Bold.otf'
 }
 $styles = @(
     @{ Name = 'Regular'; Weight = 400; StyleZh = '常规' },
-    @{ Name = 'Bold'; Weight = 700; StyleZh = '粗体' }
+    @{ Name = 'Medium';  Weight = 500; StyleZh = '中等' },
+    @{ Name = 'Bold';    Weight = 700; StyleZh = '粗体' }
 )
 
 function Invoke-Step {
@@ -73,4 +76,4 @@ Invoke-Step '打包发布版' {
     python build/package_release.py
 }
 
-Write-Host '完成：dist\KirinagiMonoSC-Regular.ttf、dist\KirinagiMonoSC-Bold.ttf' -ForegroundColor Green
+Write-Host '完成：dist\KirinagiMonoSC-Regular.ttf、dist\KirinagiMonoSC-Medium.ttf、dist\KirinagiMonoSC-Bold.ttf' -ForegroundColor Green

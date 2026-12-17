@@ -10,8 +10,8 @@
 
 - 英文家族名：`Kirinagi Mono SC`
 - 中文家族名：`雾栀等宽`
-- PostScript：`KirinagiMonoSC-Regular` / `KirinagiMonoSC-Bold`
-- 文件名：`KirinagiMonoSC-Regular.ttf` / `KirinagiMonoSC-Bold.ttf`
+- PostScript：`KirinagiMonoSC-Regular` / `KirinagiMonoSC-Medium` / `KirinagiMonoSC-Bold`
+- 文件名：`KirinagiMonoSC-Regular.ttf` / `KirinagiMonoSC-Medium.ttf` / `KirinagiMonoSC-Bold.ttf`
 - 厂商 ID：`KRNG`
 - 词源：**Kirinagi** = 日语 霧（kiri，雾）+ 凪（nagi，风平浪静），自造复合词
 
@@ -28,12 +28,12 @@
 | 项目 | 状态 |
 |---|---|
 | 版本 | 0.1.0（尚未公开发布） |
-| 字重 | Regular、Bold |
+| 字重 | Regular、Medium、Bold |
 | 汉字覆盖 | 8105（《通用规范汉字表》全部一、二、三级字） |
 | 码位总数 | 16,027 |
-| 字形数 | 57,433（Regular）/ 57,427（Bold） |
+| 字形数 | 57,433（Regular / Medium）/ 57,427（Bold） |
 | 单字重体积 | 约 12.6 MB |
-| 发布包 | `dist\release\KirinagiMonoSC-0.1.0.zip`（9.1 MB） |
+| 发布包 | `dist\release\KirinagiMonoSC-0.1.0.zip`（13.6 MB） |
 | 网格 | UPM 1000；拉丁 500；汉字与全角标点 1000 |
 | 行框 | hhea / OS/2 均为 1000 / -250 / 0 |
 | 仓库状态 | 工作区干净（最新提交见 `git log -1`） |
@@ -66,7 +66,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# 一键构建（Regular + Bold）+ 校验 + 样张 + 打包
+# 一键构建（Regular + Medium + Bold）+ 校验 + 样张 + 打包
 .\build\build.ps1
 
 # 质量门
@@ -116,7 +116,7 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 
 ## 6. 构建流水线
 
-`build/build.ps1` 对 `Regular`、`Bold` 各跑一遍：
+`build/build.ps1` 对 `Regular`、`Medium`、`Bold` 各跑一遍：
 
 1. **裁剪** `subset_font.py`
    字符集 = 8105 字 + `data/test-chars.txt` + 标点区 `0x3000-0x303F,0xFF01-0xFF60`；排除 Iosevka 已有码位；丢弃汉字源的 `GSUB/GPOS/GDEF/BASE/vhea/vmtx`。
@@ -145,8 +145,8 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 
 | 决策 | 值 | 依据 |
 |---|---|---|
-| 拉丁骨架 | Iosevka 34.9.2 Regular/Bold | 参数化、OFL、步进 500 |
-| 汉字骨架 | 未来荧黑 Glow Sans SC Normal 0.93 Book/Bold | Book 竖笔 80/78，最接近 Iosevka 的 78 |
+| 拉丁骨架 | Iosevka 34.9.2 Regular / Medium / Bold | 参数化、OFL、步进 500 |
+| 汉字骨架 | 未来荧黑 Glow Sans SC Normal 0.93 Book / Medium / Bold | Book 竖笔 80/78，最接近 Iosevka 的 78；Medium 与 Iosevka Medium 配对后墨迹/字比 0.46（Regular 0.47、Bold 0.49） |
 | 汉字长宽比 | x1.03 / y0.97 | 竖笔变为 79/78，仍与拉丁匹配 |
 | 常用字居中 | 修复 hmtx lsb 后 x 中心均值 510.9 → 497.5 | 中 499.5，国 500，永 499 |
 | 几何化 | tolerance 8 | 保留未来荧黑的几何曲线 |
@@ -176,14 +176,14 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 | 工具 | 检查内容 |
 |---|---|
 | `build/validate.py` | UPM 1000、ASCII 500、汉字/全角 1000、半角 500、框线覆盖行框、汉字 hmtx lsb == xMin、OVERLAP_SIMPLE 标志、保留字体名 |
-| `tests/test_shaping.py` | HarfBuzz 实际整形：网格、混排、框线、8105 汉字逐一 1000 |
-| `tests/test_browser_load.py` | Playwright + Edge：FontFace 加载、无 OTS 报错、16px 下网格等宽（需 `pip install -r requirements-dev.txt`） |
+| `tests/test_shaping.py` | HarfBuzz 实际整形（Regular/Medium/Bold）：网格、混排、框线、8105 汉字逐一 1000 |
+| `tests/test_browser_load.py` | Playwright + Edge（Regular/Medium/Bold）：FontFace 加载、无 OTS 报错、16px 下网格等宽（需 `pip install -r requirements-dev.txt`） |
 | `tests/test_windows_gdi.ps1` | Windows GDI+ 私有加载：不安装系统，渲染样张并测量 10 拉丁 = 5 汉字 |
 | `tests/test_windows_terminal.ps1` | Windows Terminal 1.25 真实安装：临时安装字体 + 独立 WT 片段（不改 `settings.json`）→ 16px 渲染截图 → 自动清理；实测拉丁/汉字/框线列对齐、Bold 字重、彩色与制表符正常 |
 | `build/audit_similarity.py` | 与 Sarasa、微软雅黑、SimHei、等线、SimSun、Consolas 的 IoU，以及 name 表来源污染 |
 | VS Code 1.126.0 真实安装（手工） | 临时安装到当前用户字体目录 → 隔离配置启动 → 编辑器字体计算值为 `Kirinagi Mono SC` 16px → 截图确认渲染；测试后已卸载清理 |
 
-当前两个字重均通过。
+当前三个字重均通过。
 
 提示：无头浏览器直接打开 `file://` 无法加载本地字体，需要先在项目根目录启动本地 HTTP 服务：
 
@@ -216,7 +216,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - 汉字源的 OpenType 布局特性被丢弃（`GSUB/GPOS`），目前只有 Latin 侧特性。
 - 不含编程连字：当前预编译 Iosevka 不把 `=>`、`!=`、`->` 等替换为连字。
 - 未做 CJK hinting；小字号清晰度依赖渲染器。
-- 只有 Regular/Bold，无 Italic、Medium、可变字重。
+- 只有 Regular / Medium / Bold，无 Italic 或可变字重。
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
 - `KIRINAGI` 尚未做 CNIPA 第 9/16/42 类检索。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
@@ -227,7 +227,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 1. 做 `KIRINAGI` 在 CNIPA 第 9/16/42 类的商标检索。
 2. 建 GitHub 仓库并发布 0.1.0 Release。
 3. 若需更强原创性：将偏旁切角试验扩展为整套左偏旁笔形重设计，或手工重画高频字骨架。
-4. 补 Medium / Italic 或可变字重。
+4. 补 Italic 或可变字重（Medium 已完成）。
 5. 编程连字（如需要自行补 glyph 与 GSUB 规则）。
 6. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
 7. 小字号 hinting 与灰度测试。
@@ -292,5 +292,5 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - 路线图：`docs/roadmap.md`
 - 基础字体下载：`sources/README.md`
 - 样张与对比页：`tests/README.md`
-- 当前产物：`dist\KirinagiMonoSC-Regular.ttf`、`dist\KirinagiMonoSC-Bold.ttf`
+- 当前产物：`dist\KirinagiMonoSC-Regular.ttf`、`dist\KirinagiMonoSC-Medium.ttf`、`dist\KirinagiMonoSC-Bold.ttf`
 - 当前发布包：`dist\release\KirinagiMonoSC-0.1.0.zip`

@@ -74,10 +74,13 @@ def apply_names(
     os2 = font["OS/2"]
     os2.achVendID = names["vendorId"]
     os2.usWeightClass = weight_class
+    # fsSelection 的 REGULAR 位只用于 400；Medium（500）既非 Bold 也非 Regular
     if weight_class >= 600:
         os2.fsSelection = (os2.fsSelection | FS_SELECTION_BOLD) & ~FS_SELECTION_REGULAR
-    else:
+    elif weight_class == 400:
         os2.fsSelection = (os2.fsSelection & ~FS_SELECTION_BOLD) | FS_SELECTION_REGULAR
+    else:
+        os2.fsSelection = os2.fsSelection & ~(FS_SELECTION_BOLD | FS_SELECTION_REGULAR)
 
     head = font["head"]
     if weight_class >= 600:
@@ -97,10 +100,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="重命名字体家族为雾栀")
     parser.add_argument("font", type=Path, help="输入的字体文件")
     parser.add_argument("-o", "--output", type=Path, help="输出路径")
-    parser.add_argument("--style", help="子家族名，如 Regular / Bold")
-    parser.add_argument("--style-zh", help="中文子家族名，如 常规 / 粗体")
+    parser.add_argument("--style", help="子家族名，如 Regular / Medium / Bold")
+    parser.add_argument("--style-zh", help="中文子家族名，如 常规 / 中等 / 粗体")
     parser.add_argument("--postscript", help="PostScript 名")
-    parser.add_argument("--weight-class", type=int, help="OS/2 字重，如 400 / 700")
+    parser.add_argument("--weight-class", type=int, help="OS/2 字重，如 400 / 500 / 700")
     args = parser.parse_args()
 
     names = load_names()

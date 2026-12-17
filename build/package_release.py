@@ -14,7 +14,11 @@ from string import Template
 from common import DIST_DIR, ROOT, load_names
 from make_specimen import BOX_LINES, check_box_lines
 
-FONT_FILES = ["KirinagiMonoSC-Regular.ttf", "KirinagiMonoSC-Bold.ttf"]
+FONT_FILES = [
+    "KirinagiMonoSC-Regular.ttf",
+    "KirinagiMonoSC-Medium.ttf",
+    "KirinagiMonoSC-Bold.ttf",
+]
 
 README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 
@@ -23,6 +27,7 @@ README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 ## 包含文件
 
 - `KirinagiMonoSC-Regular.ttf`
+- `KirinagiMonoSC-Medium.ttf`
 - `KirinagiMonoSC-Bold.ttf`
 - `OFL.txt`：SIL Open Font License 1.1
 - `CREDITS.md`：基础字体与版权说明
@@ -56,7 +61,8 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 <title>雾栀等宽 $version · 样张</title>
 <link rel="icon" href="data:,">
 <style>
-  @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Regular.ttf"); }
+  @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Medium.ttf"); font-weight: 500; }
   @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Bold.ttf"); font-weight: 700; }
   body { font-family: "Kirinagi", "Cascadia Mono", Consolas, monospace; margin: 2rem auto; max-width: 64rem; padding: 0 1.5rem; line-height: 1.6; }
   h2 { margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
@@ -67,12 +73,12 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 </head>
 <body>
 <h1>雾栀等宽 · $version</h1>
-<p>Kirinagi Mono SC Regular / Bold</p>
+<p>Kirinagi Mono SC Regular / Medium / Bold</p>
 
 <h2>字形与混排</h2>
 <p style="font-size:14px">雾栀等宽 Kirinagi Mono：编程字体 must align 终端 grid 0123。</p>
 <p style="font-size:24px">永字八法：口日目田国。The quick brown fox.</p>
-<p style="font-size:32px"><b>粗体</b> 与常规字重 0O 1lI rn m</p>
+<p><span style="font-weight:400">常规 Regular</span> · <span style="font-weight:500">中等 Medium</span> · <b>粗体 Bold</b> · 0O 1lI rn m</p>
 
 <h2>代码</h2>
 <pre>fn main() {

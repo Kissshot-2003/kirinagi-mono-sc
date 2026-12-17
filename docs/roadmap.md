@@ -8,7 +8,7 @@
 - [x] 基础字体选型与许可证确认（Iosevka 34.9.2 + 未来荧黑 0.93，均为 OFL 1.1）
 - [x] ASCII、Latin-1、常用符号与框线（来自 Iosevka）
 - [x] 8105 个通用规范汉字与全角标点
-- [x] Regular / Bold 双字重
+- [x] Regular / Medium / Bold 三字重
 - [x] 网格校验、HarfBuzz 整形测试、浏览器加载测试、GDI+ 测试、VS Code 实测
 - [x] 汉字长宽比（x1.03/y0.97）与几何化（tolerance 8）
 - [x] 原创性与合规审核（见 `docs/audit-0.1.0.md`）
@@ -22,7 +22,8 @@
 - [ ] 编程连字：当前预编译 Iosevka 不含 `=>`、`!=` 等连字，如需要可后续补充
 - [ ] 扩展示例之外的标点与符号（竖排标点、半角假名、兼容汉字等）
 - [ ] 小字号 hinting 与灰度测试
-- [ ] Medium / Italic 或可变字重
+- [x] Medium 字重（Iosevka Medium + 未来荧黑 Normal Medium，500/1000，2026-12-17）
+- [ ] Italic 或可变字重
 - [ ] `KIRINAGI` CNIPA 第 9、16、42 类检索
 - [ ] 发布到 GitHub 并建立 0.1.0 Release
 - [ ] 若需要更强原创性：手工重画高频字骨架

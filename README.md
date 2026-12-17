@@ -5,7 +5,7 @@
 - 英文家族名：`Kirinagi Mono SC`
 - 中文家族名：`雾栀等宽`
 - 许可证：SIL Open Font License 1.1，见 [`LICENSE`](LICENSE)
-- 当前状态：开发中（Regular / Bold 可构建，尚未发布）
+- 当前状态：开发中（Regular / Medium / Bold 可构建，尚未发布）
 
 ## 设计目标
 
@@ -57,7 +57,7 @@ pip install -r requirements.txt
 .\build\build.ps1
 ```
 
-基础字体路径在 `build\build.ps1` 顶部的 `$latinSources` / `$cjkSources` 中配置：拉丁使用 `sources\latin\Iosevka-Regular.ttf` / `Iosevka-Bold.ttf`，汉字使用 `sources\cjk-glow\GlowSansSC-Normal-Book.otf` / `GlowSansSC-Normal-Bold.otf`。字符集来自 `data\general-standard-8105.txt` 与 `data\test-chars.txt`。产物在 `dist\`，发布包在 `dist\release\`，样张在 `tests\specimen.html`。
+基础字体路径在 `build\build.ps1` 顶部的 `$latinSources` / `$cjkSources` 中配置：拉丁使用 `sources\latin\Iosevka-Regular.ttf` / `Iosevka-Medium.ttf` / `Iosevka-Bold.ttf`，汉字使用 `sources\cjk-glow\GlowSansSC-Normal-Book.otf` / `GlowSansSC-Normal-Medium.otf` / `GlowSansSC-Normal-Bold.otf`。`Iosevka-Medium.ttf` 可直接从 `sources\latin\PkgTTF-Iosevka-34.9.2.zip` 解压。字符集来自 `data\general-standard-8105.txt` 与 `data\test-chars.txt`。产物在 `dist\`，发布包在 `dist\release\`，样张在 `tests\specimen.html`。
 
 ## 路线图
 

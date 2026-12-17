@@ -5,14 +5,14 @@
 ## 拉丁骨架（当前：Iosevka）
 
 - 发布页：https://github.com/be5invis/Iosevka/releases
-- 实际使用：34.9.2，`Iosevka-Regular.ttf` / `Iosevka-Bold.ttf`
+- 实际使用：34.9.2，`Iosevka-Regular.ttf` / `Iosevka-Medium.ttf` / `Iosevka-Bold.ttf`（`Iosevka-Medium.ttf` 从 `PkgTTF-Iosevka-34.9.2.zip` 解压）
 - 许可证：SIL Open Font License 1.1
 - 放入目录：`sources/latin/`
 
 ## 汉字骨架（当前：未来荧黑 Glow Sans SC Normal）
 
 - 项目：https://github.com/welai/glow-sans
-- 实际使用：v0.93，`GlowSansSC-Normal-Book.otf` / `GlowSansSC-Normal-Bold.otf`
+- 实际使用：v0.93，`GlowSansSC-Normal-Book.otf`（Regular）/ `GlowSansSC-Normal-Medium.otf`（Medium）/ `GlowSansSC-Normal-Bold.otf`（Bold）
 - 许可证：SIL OFL 1.1
 - 放入目录：`sources/cjk-glow/`，详见该目录下的 README
 
