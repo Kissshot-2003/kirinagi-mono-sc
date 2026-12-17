@@ -65,6 +65,10 @@ def recording_contours(recording, tolerance: float):
             contour.append(args[0])
         elif operator == "qCurveTo":
             points = list(args)
+            if not contour:
+                # 全离线点轮廓：TrueType 以首尾两个离线点的中点为隐含起点
+                off_curve = [point for point in points if point is not None]
+                contour = [midpoint(off_curve[-1], off_curve[0])]
             if points[-1] is None:
                 points[-1] = contour[0]
             for p0, control, p2 in quad_segments(contour[-1], points):

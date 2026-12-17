@@ -8,5 +8,14 @@
   "xHeight": 520,
   "ascender": 1000,
   "descender": -250,
-  "lineGap": 0
+  "lineGap": 0,
+  "box": {
+    "lightThickness": { "Regular": 70, "Medium": 76, "Bold": 82 },
+    "heavyThickness": { "Regular": 136, "Medium": 148, "Bold": 160 },
+    "doubleGap": 56,
+    "arcRadius": 250,
+    "centerX": 250,
+    "centerY": 375
+  },
+  "cjkErode": { "Regular": 2.5, "Medium": 2.0, "Bold": 5.0 }
 }
