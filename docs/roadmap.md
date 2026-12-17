@@ -25,6 +25,7 @@
 - [x] Medium 字重（Iosevka Medium + 未来荧黑 Normal Medium，500/1000，2026-12-17）
 - [x] 名称元数据清理：重写 nameID 8/9/10、移除 21/22，风格描述定为「等宽新黑体」
 - [ ] Italic 或可变字重
-- [ ] `KIRINAGI` CNIPA 第 9、16、42 类检索
+- [x] `KIRINAGI` CNIPA 第 9、16、42 类检索（2026-12-17 完成，反馈无问题）
+- [x] 清除 nameID 257–275 其他字体样式名，name 表仅保留 0–17
 - [ ] 发布到 GitHub 并建立 0.1.0 Release
 - [ ] 若需要更强原创性：手工重画高频字骨架

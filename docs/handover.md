@@ -22,7 +22,7 @@
 2. `Nebrigo Mono SC`：自造词，CNIPA 第 9/16/42 类无结果，但用户发现在必应已被使用，弃用
 3. `Kirinagi Mono SC`：最终名称
 
-> `KIRINAGI` 的 CNIPA 第 9/16/42 类检索尚未完成，发布前必须补查。
+> `KIRINAGI` 的 CNIPA 第 9/16/42 类检索已于 2026-12-17 完成，用户反馈无问题（官方数据有滞后，正式商用前建议代理机构复核）。
 
 ## 2. 当前状态
 
@@ -201,14 +201,14 @@ python -m http.server 8765 --bind 127.0.0.1
 - 未来荧黑上游为思源黑体（Copyright 2014-2025 Adobe，with Reserved Font Name `Source`），设计者致谢见 `AUTHORS.md`；本项目主字体名未使用 `Source`。
 - 衍生字体已改名，主名称未使用任何上游保留字体名；本项目自行声明保留名 `Kirinagi` / `雾栀`。
 - 基础字体二进制不入库；发布包内附 `OFL.txt` 与 `CREDITS.md`。
-- 法律风险复核（2026-12-17）见 `docs/audit-0.1.0.md` 第 11 节：已补齐 LICENSE 版权声明与 RFN 声明，剩余最高优先级事项为 `KIRINAGI` CNIPA 检索。
+- 法律风险复核（2026-12-17）见 `docs/audit-0.1.0.md` 第 11 节：已补齐 LICENSE 版权声明与 RFN 声明；用户已完成 `KIRINAGI` 第 9/16/42 类 CNIPA 检索（反馈无问题）；nameID 257–275 的其他字体样式名已清除。
 
 CNIPA 检索记录（2026-12-16，用户登录后操作）：
 
 - 中文「雾栀」：7 条含「雾栀」的商标，无完全相同的「雾栀」；有效商标为「云雾栀栀」（菓子熟了（南京）食品有限公司，第 43/35/32/30 类，专用权至 2034-01-27），不在第 9/16/42 类。
 - 英文 `WUZHI`：第 9 类已有相同在先商标（申请号 47062897，青岛无治智能科技有限公司）→ 弃用旧名。
 - `NEBRIGO`：第 9/16/42 类检索无结果，但用户发现已被使用 → 弃用。
-- `KIRINAGI`：**第 9/16/42 类尚未检索，发布前必须补查**。
+- `KIRINAGI`：2026-12-17 用户登录 CNIPA 完成第 9/16/42 类检索，反馈无问题；官方数据有滞后，正式商用前建议由代理机构复核。
 - 官方数据有滞后，近似判断属专业审查；正式商用前建议由代理机构做正式检索并咨询律师。
 
 ## 10. 已知限制
@@ -220,13 +220,12 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - 未做 CJK hinting；小字号清晰度依赖渲染器。
 - 只有 Regular / Medium / Bold，无 Italic 或可变字重。
 - 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
-- `KIRINAGI` 尚未做 CNIPA 第 9/16/42 类检索。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
 - Windows Terminal 1.25.3131.0 实测通过：16px 下 10 拉丁 = 5 汉字列对齐，Bold、彩色、框线、制表符正常；样张截图见 `C:\Users\karl2\AppData\Local\Temp\opencode\kirinagi-wt-sample.png`。测试脚本已自动清理临时安装与片段。
 
 ## 11. 下一步候选
 
-1. 做 `KIRINAGI` 在 CNIPA 第 9/16/42 类的商标检索。
+1. 决定是否申请注册「雾栀」「Kirinagi」商标（建议至少覆盖第 9/16/42 类），并复查中文「雾栀」商标。
 2. 建 GitHub 仓库并发布 0.1.0 Release。
 3. 若需更强原创性：将偏旁切角试验扩展为整套左偏旁笔形重设计，或手工重画高频字骨架。
 4. 补 Italic 或可变字重（Medium 已完成）。
@@ -252,6 +251,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - **Windows Terminal 片段不生效**：运行中的 WT 只在设置重载时重新读取 `Fragments`；写入片段后需触碰 `settings.json` 的修改时间（不改内容）等待约 2.5 秒再启动，且 `wt --profile` 含空格的配置名要整体加引号。
 - **Windows PowerShell 5.1 读取无 BOM 的 UTF-8 脚本**：会把中文按 GBK 解析导致样张乱码和引号错乱；`test_windows_terminal.ps1` 生成的临时样张脚本改用 `utf8BOM` 写入。
 - **name 表残留基础字体身份字段**：`rename_font.py` 早期只重写了 1/2/3/4/5/6/16/17，Iosevka 的 nameID 8/9（厂商/设计者）、10（描述）、21/22（WWS Family/Subfamily = Iosevka Regular）仍留在成品里。现已统一重写 8/9/10 并移除 21/22，`validate.py` 把检查范围扩大到所有身份与描述字段（nameID 10/21/22），并校验中文描述含「等宽新黑体」。
+- **name 表残留其他字体样式名**：Iosevka 的 nameID 257–275（`ssXX` 样式名）引用了 Andale Mono、Consolas、IBM Plex Mono、JetBrains Mono 等字体名；2026-12-17 已全部清除，GSUB `ss01`–`ss20` 特性保留，`validate.py` 新增 nameID ≥ 256 检查。
 
 ## 13. Git 历史节点
 
@@ -284,7 +284,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - [x] 决定骨架规则化是否采用网格 20：已评估，不采用
 - [x] `雾栀` / `Wuzhi` CNIPA 检索（2026-12-16 已操作）
 - [x] 英文名最终定为 `Kirinagi`；`NEBRIGO` 已弃用
-- [ ] 做 `KIRINAGI` CNIPA 第 9/16/42 类检索
+- [x] 做 `KIRINAGI` CNIPA 第 9/16/42 类检索（2026-12-17 完成，无问题）
 - [ ] 决定发布渠道与版本号
 - [ ] 阅读 `docs/design-brief.md` 与 `docs/audit-0.1.0.md`
 

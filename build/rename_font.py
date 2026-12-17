@@ -41,6 +41,9 @@ def apply_names(
 
     for name_id in (1, 2, 3, 4, 5, 6, 8, 9, 10, 16, 17, 21, 22):
         name_table.removeNames(nameID=name_id)
+    # 清除基础字体继承的字体特定名称（256+，如 Iosevka 的 ssXX 样式名，其中引用了其他字体名）
+    for name_id in {record.nameID for record in name_table.names if record.nameID >= 256}:
+        name_table.removeNames(nameID=name_id)
 
     entries = {
         1: family_en,

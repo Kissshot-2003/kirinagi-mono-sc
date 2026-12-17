@@ -189,6 +189,10 @@ def check_names(font: TTFont, names: dict) -> list[str]:
     if descriptor and (description_zh is None or descriptor not in description_zh):
         errors.append(f"中文描述（nameID 10）缺少风格描述“{descriptor}”")
 
+    extra_ids = sorted({record.nameID for record in name_table.names if record.nameID >= 256})
+    if extra_ids:
+        errors.append(f"name 表仍含字体特定样式名记录（nameID {extra_ids}），可能引用其他字体名")
+
     return errors
 
 
