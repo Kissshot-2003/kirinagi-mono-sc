@@ -27,5 +27,5 @@
 - [ ] Italic 或可变字重
 - [x] `KIRINAGI` CNIPA 第 9、16、42 类检索（2026-12-17 完成，反馈无问题）
 - [x] 清除 nameID 257–275 其他字体样式名，name 表仅保留 0–17
-- [ ] 发布到 GitHub 并建立 0.1.0 Release
+- [x] 建 GitHub 仓库并发布 0.1.0 Release（`Kissshot-2003/kirinagi-mono-sc`，2026-12-17）
 - [ ] 若需要更强原创性：手工重画高频字骨架

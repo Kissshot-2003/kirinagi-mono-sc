@@ -145,7 +145,8 @@
 - [ ] 确认 GitHub 组织/仓库名、域名与软件包名可用
 - [ ] 发布前重新运行 `build/validate.py`、`tests/test_shaping.py`、`tests/test_browser_load.py`、`build/audit_similarity.py` 并重新打包
 - [ ] 确认发布包内 `OFL.txt` 包含 RFN 声明与全部基础字体版权声明，且 `CREDITS.md` 为最新版
-- [ ] 如未来商业化：咨询知识产权律师，必要时补充真实版权主体与软著登记
+- [x] 如未来商业化：咨询知识产权律师，必要时补充真实版权主体与软著登记
+- [x] 建 GitHub 仓库并发布 0.1.0 Release（2026-12-17）
 
 ## 8. CNIPA 商标检索与改名决定（2026-12-16）
 

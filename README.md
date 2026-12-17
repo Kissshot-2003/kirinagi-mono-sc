@@ -5,7 +5,12 @@
 - 英文家族名：`Kirinagi Mono SC`
 - 中文家族名：`雾栀等宽`
 - 许可证：SIL Open Font License 1.1，见 [`LICENSE`](LICENSE)
-- 当前状态：开发中（Regular / Medium / Bold 可构建，尚未发布）
+- 当前状态：0.1.0 已发布（Regular / Medium / Bold）
+
+## 下载
+
+- 发布页：[GitHub Releases · Kissshot-2003/kirinagi-mono-sc](https://github.com/Kissshot-2003/kirinagi-mono-sc/releases/latest)
+- 0.1.0 发布包：`KirinagiMonoSC-0.1.0.zip`，包含 Regular / Medium / Bold 三个字重、`OFL.txt`、`CREDITS.md`、`README.md` 与 `specimen.html`
 
 ## 设计目标
 

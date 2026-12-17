@@ -28,7 +28,7 @@
 
 | 项目 | 状态 |
 |---|---|
-| 版本 | 0.1.0（尚未公开发布） |
+| 版本 | 0.1.0（已发布 GitHub Release） |
 | 字重 | Regular、Medium、Bold |
 | 汉字覆盖 | 8105（《通用规范汉字表》全部一、二、三级字） |
 | 码位总数 | 16,027 |
@@ -219,14 +219,14 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - 不含编程连字：当前预编译 Iosevka 不把 `=>`、`!=`、`->` 等替换为连字。
 - 未做 CJK hinting；小字号清晰度依赖渲染器。
 - 只有 Regular / Medium / Bold，无 Italic 或可变字重。
-- 0.1.0 只在本地打包，尚未发布到 GitHub / Google Fonts。
+- 0.1.0 已发布到 GitHub Releases（`https://github.com/Kissshot-2003/kirinagi-mono-sc/releases/tag/v0.1.0`）；尚未发布到 Google Fonts。
 - VS Code 实测中编辑器行高设为 24px（16px 字号的 1.5 倍）时框线竖线会出现间隙；设为 20px（1.25 倍，与行框一致）后框线连续。终端类应用通常按字体度量 1.25em 排布，不受影响。
 - Windows Terminal 1.25.3131.0 实测通过：16px 下 10 拉丁 = 5 汉字列对齐，Bold、彩色、框线、制表符正常；样张截图见 `C:\Users\karl2\AppData\Local\Temp\opencode\kirinagi-wt-sample.png`。测试脚本已自动清理临时安装与片段。
 
 ## 11. 下一步候选
 
 1. 决定是否申请注册「雾栀」「Kirinagi」商标（建议至少覆盖第 9/16/42 类），并复查中文「雾栀」商标。
-2. 建 GitHub 仓库并发布 0.1.0 Release。
+2. 考虑发布到 Google Fonts 等其它渠道（可选）。
 3. 若需更强原创性：将偏旁切角试验扩展为整套左偏旁笔形重设计，或手工重画高频字骨架。
 4. 补 Italic 或可变字重（Medium 已完成）。
 5. 编程连字（如需要自行补 glyph 与 GSUB 规则）。
