@@ -124,7 +124,7 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 2. **轮廓转换** `otf2ttf`
    未来荧黑是 CFF 轮廓，Iosevka 是 TrueType，合并前必须统一。
 3. **长宽比** `scale_glyphs.py`
-   仅缩放汉字墨迹：`--scale-x 1.03 --scale-y 0.97 --cjk-only`，步进保持 1000；**同步把 hmtx 的 lsb 更新为新的 xMin**。
+   仅缩放汉字墨迹：`--scale-x 1.03 --scale-y 0.834 --center-y 318 --cjk-only`，步进保持 1000；**同步把 hmtx 的 lsb 更新为新的 xMin**。
 4. **几何化** `geometrize.py`
    `--tolerance 8`：按最大偏差把曲线折线化。
 5. **合并** `merge_fonts.py`
@@ -148,7 +148,7 @@ pwsh -NoProfile -File tests\test_windows_gdi.ps1
 |---|---|---|
 | 拉丁骨架 | Iosevka 34.9.2 Regular / Medium / Bold | 参数化、OFL、步进 500 |
 | 汉字骨架 | 未来荧黑 Glow Sans SC Normal 0.93 Book / Medium / Bold | Book 竖笔 80/78，最接近 Iosevka 的 78；Medium 与 Iosevka Medium 配对后墨迹/字比 0.46（Regular 0.47、Bold 0.49） |
-| 汉字长宽比 | x1.03 / y0.97 | 竖笔变为 79/78，仍与拉丁匹配 |
+| 汉字长宽比 | x1.03 / y0.834（center-y 318） | 更扁、更舒展的扁方比例，宽高比约 1.21–1.24；垂直中心保持在约 376 |
 | 常用字居中 | 修复 hmtx lsb 后 x 中心均值 510.9 → 497.5 | 中 499.5，国 500，永 499 |
 | 几何化 | tolerance 8 | 保留未来荧黑的几何曲线 |
 | 网格 | 拉丁 500 / 汉字 1000 | 终端双宽对齐的硬约束 |
@@ -231,6 +231,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 5. 编程连字（如需要自行补 glyph 与 GSUB 规则）。
 6. 扩大覆盖（扩展 A/B、半角假名、竖排标点）。
 7. 小字号 hinting 与灰度测试。
+8. 汉简隶书方向：推进「雾栀等宽新隶」试验（见 `docs/hanslip-trial.md`），补全 8,105 字、自研隶书笔形与多字重。
 
 ## 12. 踩过的坑
 
@@ -296,3 +297,4 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - 样张与对比页：`tests/README.md`
 - 当前产物：`dist\KirinagiMonoSC-Regular.ttf`、`dist\KirinagiMonoSC-Medium.ttf`、`dist\KirinagiMonoSC-Bold.ttf`
 - 当前发布包：`dist\release\KirinagiMonoSC-0.1.0.zip`
+- 汉简隶书方向试验：`docs\hanslip-trial.md`（试验字体 `dist\trial\KirinagiXinli-Trial-Regular.ttf`，样张 `docs\promo\xinli-trial.png`）

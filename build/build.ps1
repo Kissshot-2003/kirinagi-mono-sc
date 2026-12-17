@@ -44,7 +44,7 @@ foreach ($style in $styles) {
         otf2ttf "dist/cjk-$tag-subset.otf" -o "dist/cjk-$tag-subset.ttf" --overwrite
     }
     Invoke-Step "调整汉字长宽比（$name）" {
-        python build/scale_glyphs.py "dist/cjk-$tag-subset.ttf" -o "dist/cjk-$tag-scaled.ttf" --scale-x 1.03 --scale-y 0.97 --cjk-only
+        python build/scale_glyphs.py "dist/cjk-$tag-subset.ttf" -o "dist/cjk-$tag-scaled.ttf" --scale-x 1.03 --scale-y 0.834 --center-y 318 --cjk-only
     }
     Invoke-Step "几何化造型（$name）" {
         python build/geometrize.py "dist/cjk-$tag-scaled.ttf" -o "dist/cjk-$tag-styled.ttf" --tolerance 8

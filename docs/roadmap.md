@@ -10,7 +10,7 @@
 - [x] 8105 个通用规范汉字与全角标点
 - [x] Regular / Medium / Bold 三字重
 - [x] 网格校验、HarfBuzz 整形测试、浏览器加载测试、GDI+ 测试、VS Code 实测
-- [x] 汉字长宽比（x1.03/y0.97）与几何化（tolerance 8）
+- [x] 汉字长宽比（现行 x1.04/y0.834，2026-12-17 从 x1.03/y0.97 调扁）与几何化（tolerance 8）
 - [x] 原创性与合规审核（见 `docs/audit-0.1.0.md`）
 - [x] 本地发布包 `dist/release/KirinagiMonoSC-0.1.0.zip`
 - [x] `雾栀` / `WUZHI` CNIPA 检索（2026-12-16）；`NEBRIGO` 第 9/16/42 类无结果但已弃用
@@ -27,5 +27,7 @@
 - [ ] Italic 或可变字重
 - [x] `KIRINAGI` CNIPA 第 9、16、42 类检索（2026-12-17 完成，反馈无问题）
 - [x] 清除 nameID 257–275 其他字体样式名，name 表仅保留 0–17
+- [x] 新黑汉字调扁（x1.03 / y0.834，2026-12-17）
+- [x] 汉简隶书方向笔形试验（雾栀等宽新隶试验版，见 `docs/hanslip-trial.md`，仅试验）
 - [x] 建 GitHub 仓库并发布 0.1.0 Release（`Kissshot-2003/kirinagi-mono-sc`，2026-12-17）
 - [ ] 若需要更强原创性：手工重画高频字骨架
