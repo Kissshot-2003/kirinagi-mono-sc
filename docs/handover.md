@@ -1,4 +1,4 @@
-# 雾栀等宽（Kirinagi Mono SC）交接文档
+# 雾栀等宽新黑（Kirinagi Mono SC）交接文档
 
 > 更新：2026-12-17
 > 仓库：`C:\通用工程\雾栀字体`
@@ -6,10 +6,10 @@
 
 ## 1. 项目概况
 
-雾栀等宽是一款面向中文编程场景的开源免费等宽字体：拉丁字母、数字与符号使用 Iosevka 的等宽骨架，汉字使用未来荧黑 Glow Sans SC 的双宽字形，目标是「科技感、未来感」且保持终端可读性。
+雾栀等宽新黑是一款面向中文编程场景的开源免费等宽字体：拉丁字母、数字与符号使用 Iosevka 的等宽骨架，汉字使用未来荧黑 Glow Sans SC 的双宽字形，目标是「科技感、未来感」且保持终端可读性。
 
 - 英文家族名：`Kirinagi Mono SC`
-- 中文家族名：`雾栀等宽`
+- 中文家族名：`雾栀等宽新黑`
 - 风格描述：等宽新黑体（monospaced neo-grotesque sans-serif），写入 nameID 10 与 README/发行页
 - PostScript：`KirinagiMonoSC-Regular` / `KirinagiMonoSC-Medium` / `KirinagiMonoSC-Bold`
 - 文件名：`KirinagiMonoSC-Regular.ttf` / `KirinagiMonoSC-Medium.ttf` / `KirinagiMonoSC-Bold.ttf`

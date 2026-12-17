@@ -20,7 +20,7 @@ FONT_FILES = [
     "KirinagiMonoSC-Bold.ttf",
 ]
 
-README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
+README_TEMPLATE = Template("""# 雾栀等宽新黑 Kirinagi Mono SC $version
 
 面向中文编程场景的开源免费等宽新黑体（monospaced neo-grotesque sans-serif），覆盖拉丁字母、数字、符号与《通用规范汉字表》8105 个汉字。
 
@@ -35,7 +35,7 @@ README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 
 ## 规格
 
-- 家族名：Kirinagi Mono SC / 雾栀等宽
+- 家族名：Kirinagi Mono SC / 雾栀等宽新黑
 - 风格：等宽新黑体（monospaced neo-grotesque sans-serif）
 - unitsPerEm：1000
 - 拉丁步进：500
@@ -60,7 +60,7 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>雾栀等宽 $version · 样张</title>
+<title>雾栀等宽新黑 $version · 样张</title>
 <link rel="icon" href="data:,">
 <style>
   @font-face { font-family: "Kirinagi"; src: url("KirinagiMonoSC-Regular.ttf"); font-weight: 400; }
@@ -74,11 +74,11 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<h1>雾栀等宽 · $version</h1>
+<h1>雾栀等宽新黑 · $version</h1>
 <p>等宽新黑体 · Kirinagi Mono SC Regular / Medium / Bold</p>
 
 <h2>字形与混排</h2>
-<p style="font-size:14px">雾栀等宽 Kirinagi Mono：编程字体 must align 终端 grid 0123。</p>
+<p style="font-size:14px">雾栀等宽新黑 Kirinagi Mono：编程字体 must align 终端 grid 0123。</p>
 <p style="font-size:24px">永字八法：口日目田国。The quick brown fox.</p>
 <p><span style="font-weight:400">常规 Regular</span> · <span style="font-weight:500">中等 Medium</span> · <b>粗体 Bold</b> · 0O 1lI rn m</p>
 

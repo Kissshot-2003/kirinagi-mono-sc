@@ -44,7 +44,7 @@ $bold = New-Object System.Drawing.Font($collections['Bold'].Family, 18, [System.
 $small = New-Object System.Drawing.Font($collections['Regular'].Family, 14, [System.Drawing.FontStyle]::Regular, [System.Drawing.GraphicsUnit]::Pixel)
 
 $y = 18
-$graphics.DrawString('雾栀等宽 Kirinagi Mono SC · GDI+ 渲染测试', $bold, $brush, 20, $y)
+$graphics.DrawString('雾栀等宽新黑 Kirinagi Mono SC · GDI+ 渲染测试', $bold, $brush, 20, $y)
 $y += 44
 $lines = @(
     'fn main() {',
@@ -54,7 +54,7 @@ $lines = @(
     '}',
     '',
     '0123456789|abcdefghij|ABCDEFGHIJ|',
-    '汉字汉字汉|字汉字汉字|雾栀等宽编|',
+    '汉字汉字汉|字汉字汉字|雾栀等宽新黑编|',
     '',
     '┌─────────┬─────────┐',
     '│ 雾栀    │ Kirinagi│',

@@ -79,7 +79,7 @@ $sample = @'
 $ErrorActionPreference = 'SilentlyContinue'
 $esc = [char]27
 Write-Host ''
-Write-Host '  雾栀等宽 Kirinagi Mono SC · Windows Terminal 实测' -ForegroundColor Cyan
+Write-Host '  雾栀等宽新黑 Kirinagi Mono SC · Windows Terminal 实测' -ForegroundColor Cyan
 Write-Host '  ──────────────────────────────────────────────────────' -ForegroundColor DarkGray
 Write-Host ''
 Write-Host '  fn main() {' -ForegroundColor Gray
@@ -89,17 +89,17 @@ Write-Host '      println!("合计 = {total}"); // 中文注释' -ForegroundColo
 Write-Host '  }' -ForegroundColor Gray
 Write-Host ''
 Write-Host '  0123456789|abcdefghij|ABCDEFGHIJ|' -ForegroundColor White
-Write-Host '  汉字汉字汉|字汉字汉字|雾栀等宽编|' -ForegroundColor White
+Write-Host '  汉字汉字汉|字汉字汉字|雾栀等宽新黑编|' -ForegroundColor White
 Write-Host '  0123456789|abcdefghij|ABCDEFGHIJ|' -ForegroundColor DarkGray
 Write-Host ''
 Write-Host '  ┌──────────┬──────────┬──────────┐' -ForegroundColor Yellow
-Write-Host '  │ 雾栀等宽 │ Kirinagi │  Mono SC │' -ForegroundColor Yellow
+Write-Host '  │ 雾栀等宽新黑 │ Kirinagi │  Mono SC │' -ForegroundColor Yellow
 Write-Host '  ├──────────┼──────────┼──────────┤' -ForegroundColor Yellow
 Write-Host '  │ 等宽网格 │ 01234567 │ 89abcdef │' -ForegroundColor Yellow
 Write-Host '  │ 框线连续 │ ──│──┼── │ ░▒▓█ ▁▂▃ │' -ForegroundColor Yellow
 Write-Host '  └──────────┴──────────┴──────────┘' -ForegroundColor Yellow
 Write-Host ''
-Write-Host ("  {0}[1mBold 粗体：雾栀等宽 Kirinagi 0123456789{0}[0m" -f $esc) -ForegroundColor White
+Write-Host ("  {0}[1mBold 粗体：雾栀等宽新黑 Kirinagi 0123456789{0}[0m" -f $esc) -ForegroundColor White
 Write-Host ("  {0}[31m红{0}[32m绿{0}[33m黄{0}[34m蓝{0}[35m紫{0}[36m青{0}[0m  ░░▒▒▓▓██" -f $esc)
 Write-Host ''
 Write-Host '  0O 1lI rn m — 易混字符 / 标点：，。、；：？！“”‘’（）【】《》' -ForegroundColor Gray

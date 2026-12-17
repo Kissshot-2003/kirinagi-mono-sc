@@ -90,17 +90,18 @@
 ## 9. 增补：Medium 字重（2026-12-17）
 
 - 来源：Iosevka 34.9.2 `Iosevka-Medium.ttf` + 未来荧黑 0.93 `GlowSansSC-Normal-Medium.otf`，仍为 OFL 1.1，不引入新来源。
-- 元数据：`Kirinagi Mono SC Medium` / `雾栀等宽 中等`，PostScript 名 `KirinagiMonoSC-Medium`，`usWeightClass=500`，`fsSelection` 不置 Bold/Regular 位，`macStyle=0`。
+- 元数据：`Kirinagi Mono SC Medium` / `雾栀等宽新黑 中等`，PostScript 名 `KirinagiMonoSC-Medium`，`usWeightClass=500`，`fsSelection` 不置 Bold/Regular 位，`macStyle=0`。
 - 网格与结构：57,433 字形、16,027 码位；Latin 500 / CJK 1000；`validate.py`、`test_shaping.py`、`test_browser_load.py` 三个字重全部通过。
 - 发布包已更新为包含 Regular / Medium / Bold 三个字重（`KirinagiMonoSC-0.1.0.zip`，13.6 MB）。
 
 ## 10. 名称元数据清理与风格描述（2026-12-17）
 
-- 正式家族名保持「雾栀等宽 / Kirinagi Mono SC」；风格描述「等宽新黑体 / monospaced neo-grotesque sans-serif」写入 nameID 10（中英文）与 README、样张、发行包说明。
+- 正式中文家族名定为「雾栀等宽新黑」，英文家族名保持 `Kirinagi Mono SC`；风格描述「等宽新黑体 / monospaced neo-grotesque sans-serif」写入 nameID 10（中英文）与 README、样张、发行包说明。
 - 清理 `rename_font.py` 此前未覆盖的基础字体身份字段：nameID 8（Manufacturer）、9（Designer）改写为 `Kirinagi (雾栀) Font Project`；nameID 10 重写为雾栀自己的中英文描述；移除 nameID 21/22（原为 `Iosevka` / `Regular` 的 WWS 名称）。
 - 版权字段（nameID 0）继续保留 Iosevka、Glow Sans 与上游思源黑体的完整版权与 OFL 声明。
 - 2026-12-17 进一步清除 nameID 257–275：这些是 Iosevka 继承的 `ssXX` 样式名，引用了 Andale Mono、Consolas、Menlo、Fira Mono、IBM Plex Mono、JetBrains Mono 等其他字体/商标名称。GSUB `ss01`–`ss20` 特性本身保留，`validate.py` 新增检查：name 表不得再含 nameID ≥ 256 的记录。
 - `validate.py` 的保留名检查从主名称字段扩展到全部身份与描述字段（1/2/3/4/6/8/9/10/16/17/18/21/22），并新增两项检查：中文描述（nameID 10, lang 0x804）必须包含「等宽新黑体」；WWS Family（nameID 21）若存在必须等于家族名。
+- 2026-12-17 后续决定：中文家族名由「雾栀等宽」改为「雾栀等宽新黑」，英文家族名仍为 `Kirinagi Mono SC`；nameID 1/4/16/17 的中文记录、字体描述与文档同步更新，保留字体名 `雾栀` 继续覆盖新中文名。
 
 ## 11. 法律风险复核（2026-12-17）
 
@@ -173,7 +174,7 @@
 ### 改名决定（经历两次）
 
 1. 第一次：英文名 `Wuzhi Mono SC` → `Nebrigo Mono SC`（取自 Nebula + 拉丁语 Caligo），用户随后在 CNIPA 检索 `NEBRIGO` 第 9/16/42 类无结果。
-2. 第二次（最终）：因用户反馈在必应搜索发现 `Nebrigo` 已有人使用，改用日语罗马音自造词 **Kirinagi**（霧 / kiri + 凪 / nagi），英文名为 **Kirinagi Mono SC**，中文名保持「雾栀等宽」。
+2. 第二次（最终）：因用户反馈在必应搜索发现 `Nebrigo` 已有人使用，改用日语罗马音自造词 **Kirinagi**（霧 / kiri + 凪 / nagi），英文名为 **Kirinagi Mono SC**，中文名定为「雾栀等宽」（2026-12-17 后续改为「雾栀等宽新黑」）。
 
 - **Kirinagi** 为自造复合词，不是日语日常词；字面意象为「雾 + 风平浪静」
 - 拼写完全独立于 `WUZHI` 与 `NEBRIGO`

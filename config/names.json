@@ -1,5 +1,5 @@
 {
-  "familyZh": "雾栀等宽",
+  "familyZh": "雾栀等宽新黑",
   "familyEn": "Kirinagi Mono SC",
   "familyLatinOnly": "Kirinagi Mono",
   "descriptorZh": "等宽新黑体",
@@ -12,7 +12,7 @@
   "manufacturer": "Kirinagi (雾栀) Font Project",
   "designer": "Kirinagi (雾栀) Font Project",
   "descriptionEn": "Kirinagi Mono SC is a monospaced neo-grotesque sans-serif programming font for Chinese. Half-width Latin glyphs advance 500/1000 and full-width Han and punctuation glyphs advance 1000/1000, covering all 8,105 characters of the Table of General Standard Chinese Characters.",
-  "descriptionZh": "雾栀等宽（等宽新黑体）是一款面向中文编程场景的开源等宽字体：拉丁字形步进 500、汉字与全角标点步进 1000，覆盖《通用规范汉字表》全部 8105 字，提供常规、中等、粗体三个字重。",
+  "descriptionZh": "雾栀等宽新黑（Kirinagi Mono SC）是一款面向中文编程场景的开源等宽新黑体：拉丁字形步进 500、汉字与全角标点步进 1000，覆盖《通用规范汉字表》全部 8105 字，提供常规、中等、粗体三个字重。",
   "licenseUrl": "https://openfontlicense.org",
   "copyright": "Copyright (c) 2026, Kirinagi (雾栀) Font Project, with Reserved Font Name \"Kirinagi\" and \"雾栀\". Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net), and Glow Sans, Copyright (c) 2020, Celestial Phineas, (c) 2021 Project Welai. Glow Sans is based on Source Han Sans, Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font Name \"Source\". Licensed under the SIL Open Font License, Version 1.1."
 }

@@ -75,7 +75,7 @@ def check(font_path: Path) -> list[str]:
     # 每个字形簇的步进必须是半格整数倍
     samples = [
         "The quick brown fox 0123",
-        "雾栀等宽编程字体，终端对齐测试。",
+        "雾栀等宽新黑编程字体，终端对齐测试。",
         'fn main() { println!("合计 = {total}"); } // 注释',
         "┌─────────┬─────────┐",
         "=> != <= >= ->",
