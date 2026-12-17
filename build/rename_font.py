@@ -39,7 +39,7 @@ def apply_names(
     family_en = names["familyEn"]
     family_zh = names["familyZh"]
 
-    for name_id in (1, 2, 3, 4, 5, 6, 16, 17):
+    for name_id in (1, 2, 3, 4, 5, 6, 8, 9, 10, 16, 17, 21, 22):
         name_table.removeNames(nameID=name_id)
 
     entries = {
@@ -49,6 +49,9 @@ def apply_names(
         4: f"{family_en} {style}",
         5: f"Version {version}",
         6: postscript,
+        8: names.get("manufacturer") or "Kirinagi (雾栀) Font Project",
+        9: names.get("designer") or "Kirinagi (雾栀) Font Project",
+        10: names.get("descriptionEn") or "Kirinagi Mono SC is a monospaced neo-grotesque sans-serif programming font for Chinese.",
         16: family_en,
         17: style,
     }
@@ -59,11 +62,14 @@ def apply_names(
     for name_id in (1, 2, 4, 5, 6):
         name_table.setName(entries[name_id], name_id, *MAC)
 
-    # 中文界面下的本地化名称
+    # 中文界面下的本地化名称与描述
     name_table.setName(family_zh, 1, *WINDOWS_ZH)
     name_table.setName(family_zh, 16, *WINDOWS_ZH)
     name_table.setName(f"{family_zh} {style_zh}", 4, *WINDOWS_ZH)
     name_table.setName(style_zh, 17, *WINDOWS_ZH)
+    description_zh = names.get("descriptionZh")
+    if description_zh:
+        name_table.setName(description_zh, 10, *WINDOWS_ZH)
 
     # 保留并合并基础字体的版权声明（OFL 要求）
     copyright_text = names.get("copyright")

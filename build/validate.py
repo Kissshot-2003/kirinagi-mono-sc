@@ -29,8 +29,8 @@ HALFWIDTH_RANGES = [
     (0xFF61, 0xFFDC),    # 半角片假名等
 ]
 
-# 用户可见的主字体名，不能出现基础字体的保留名
-PRIMARY_NAME_IDS = {1, 3, 4, 6, 16, 17}
+# 用户可见的字体身份与描述字段，不能残留基础字体的保留名（版权与许可证字段除外）
+IDENTITY_NAME_IDS = {1, 2, 3, 4, 6, 8, 9, 10, 16, 17, 18, 21, 22}
 RESERVED_NAMES = ("Source", "Iosevka", "Noto", "Glow")
 MAX_REPORTED_WIDTH_ERRORS = 40
 
@@ -152,15 +152,19 @@ def check_names(font: TTFont, names: dict) -> list[str]:
     errors: list[str] = []
     name_table = font["name"]
     primary_values: list[str] = []
+    description_zh: str | None = None
 
     for record in name_table.names:
-        if record.nameID not in PRIMARY_NAME_IDS:
+        if record.nameID not in IDENTITY_NAME_IDS:
             continue
         try:
             value = record.toUnicode()
         except UnicodeDecodeError:
             continue
-        primary_values.append(value)
+        if record.nameID in {1, 2, 3, 4, 6, 16, 17}:
+            primary_values.append(value)
+        if record.nameID == 10 and record.langID == 0x804:
+            description_zh = value
         lowered = value.lower()
         for reserved in RESERVED_NAMES:
             if reserved.lower() in lowered:
@@ -171,6 +175,19 @@ def check_names(font: TTFont, names: dict) -> list[str]:
     joined = " ".join(primary_values)
     if names["familyEn"] not in joined and names["familyZh"] not in joined:
         errors.append(f"未找到家族名“{names['familyEn']}”或“{names['familyZh']}”")
+
+    # WWS 名称（nameID 21/22）若存在，必须与家族名一致，避免被识别成基础字体
+    wws_family = name_table.getName(21, 3, 1, 0x409)
+    if wws_family is not None:
+        try:
+            if wws_family.toUnicode() != names["familyEn"]:
+                errors.append(f"nameID 21 WWS Family 应为 {names['familyEn']!r}，实际为 {wws_family.toUnicode()!r}")
+        except UnicodeDecodeError:
+            pass
+
+    descriptor = names.get("descriptorZh")
+    if descriptor and (description_zh is None or descriptor not in description_zh):
+        errors.append(f"中文描述（nameID 10）缺少风格描述“{descriptor}”")
 
     return errors
 

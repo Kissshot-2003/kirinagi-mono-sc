@@ -22,7 +22,7 @@ FONT_FILES = [
 
 README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 
-面向中文编程场景的开源免费等宽字体，覆盖拉丁字母、数字、符号与《通用规范汉字表》8105 个汉字。
+面向中文编程场景的开源免费等宽新黑体（monospaced neo-grotesque sans-serif），覆盖拉丁字母、数字、符号与《通用规范汉字表》8105 个汉字。
 
 ## 包含文件
 
@@ -36,6 +36,7 @@ README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 ## 规格
 
 - 家族名：Kirinagi Mono SC / 雾栀等宽
+- 风格：等宽新黑体（monospaced neo-grotesque sans-serif）
 - unitsPerEm：1000
 - 拉丁步进：500
 - 汉字与全角标点：1000（恰好两个单元格）
@@ -73,7 +74,7 @@ SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>
 </head>
 <body>
 <h1>雾栀等宽 · $version</h1>
-<p>Kirinagi Mono SC Regular / Medium / Bold</p>
+<p>等宽新黑体 · Kirinagi Mono SC Regular / Medium / Bold</p>
 
 <h2>字形与混排</h2>
 <p style="font-size:14px">雾栀等宽 Kirinagi Mono：编程字体 must align 终端 grid 0123。</p>

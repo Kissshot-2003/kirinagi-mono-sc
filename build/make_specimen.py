@@ -88,7 +88,7 @@ TEMPLATE = Template("""<!DOCTYPE html>
 </head>
 <body>
 <h1>雾栀等宽 · 样张</h1>
-<p>字体文件：<code>$font_url</code>（未构建时会回退到系统等宽字体）</p>
+<p>等宽新黑体（monospaced neo-grotesque sans-serif）· 字体文件：<code>$font_url</code>（未构建时会回退到系统等宽字体）</p>
 
 <h2>字号阶梯</h2>
 <div class="ladder">

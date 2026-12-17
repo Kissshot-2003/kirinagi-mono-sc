@@ -23,6 +23,7 @@
 - [ ] 扩展示例之外的标点与符号（竖排标点、半角假名、兼容汉字等）
 - [ ] 小字号 hinting 与灰度测试
 - [x] Medium 字重（Iosevka Medium + 未来荧黑 Normal Medium，500/1000，2026-12-17）
+- [x] 名称元数据清理：重写 nameID 8/9/10、移除 21/22，风格描述定为「等宽新黑体」
 - [ ] Italic 或可变字重
 - [ ] `KIRINAGI` CNIPA 第 9、16、42 类检索
 - [ ] 发布到 GitHub 并建立 0.1.0 Release

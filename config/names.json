@@ -2,11 +2,17 @@
   "familyZh": "雾栀等宽",
   "familyEn": "Kirinagi Mono SC",
   "familyLatinOnly": "Kirinagi Mono",
+  "descriptorZh": "等宽新黑体",
+  "descriptorEn": "monospaced neo-grotesque sans-serif",
   "subfamily": "Regular",
   "postScriptName": "KirinagiMonoSC-Regular",
   "fileName": "KirinagiMonoSC-Regular.ttf",
   "version": "0.1.0",
   "vendorId": "KRNG",
+  "manufacturer": "Kirinagi (雾栀) Font Project",
+  "designer": "Kirinagi (雾栀) Font Project",
+  "descriptionEn": "Kirinagi Mono SC is a monospaced neo-grotesque sans-serif programming font for Chinese. Half-width Latin glyphs advance 500/1000 and full-width Han and punctuation glyphs advance 1000/1000, covering all 8,105 characters of the Table of General Standard Chinese Characters.",
+  "descriptionZh": "雾栀等宽（等宽新黑体）是一款面向中文编程场景的开源等宽字体：拉丁字形步进 500、汉字与全角标点步进 1000，覆盖《通用规范汉字表》全部 8105 字，提供常规、中等、粗体三个字重。",
   "licenseUrl": "https://openfontlicense.org",
   "copyright": "Copyright (c) 2026, Kirinagi (雾栀) Font Project. Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net), and Glow Sans, Copyright (c) 2020, Celestial Phineas, (c) 2021 Project Welai. Both are licensed under the SIL Open Font License, Version 1.1."
 }

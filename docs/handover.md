@@ -10,6 +10,7 @@
 
 - 英文家族名：`Kirinagi Mono SC`
 - 中文家族名：`雾栀等宽`
+- 风格描述：等宽新黑体（monospaced neo-grotesque sans-serif），写入 nameID 10 与 README/发行页
 - PostScript：`KirinagiMonoSC-Regular` / `KirinagiMonoSC-Medium` / `KirinagiMonoSC-Bold`
 - 文件名：`KirinagiMonoSC-Regular.ttf` / `KirinagiMonoSC-Medium.ttf` / `KirinagiMonoSC-Bold.ttf`
 - 厂商 ID：`KRNG`
@@ -249,6 +250,7 @@ CNIPA 检索记录（2026-12-16，用户登录后操作）：
 - **GDI+ 测试输出路径非法**：`System.Drawing.Bitmap.Save` 在目录不存在时抛 “A generic error occurred in GDI+”，属于输出路径问题，不是字体问题。
 - **Windows Terminal 片段不生效**：运行中的 WT 只在设置重载时重新读取 `Fragments`；写入片段后需触碰 `settings.json` 的修改时间（不改内容）等待约 2.5 秒再启动，且 `wt --profile` 含空格的配置名要整体加引号。
 - **Windows PowerShell 5.1 读取无 BOM 的 UTF-8 脚本**：会把中文按 GBK 解析导致样张乱码和引号错乱；`test_windows_terminal.ps1` 生成的临时样张脚本改用 `utf8BOM` 写入。
+- **name 表残留基础字体身份字段**：`rename_font.py` 早期只重写了 1/2/3/4/5/6/16/17，Iosevka 的 nameID 8/9（厂商/设计者）、10（描述）、21/22（WWS Family/Subfamily = Iosevka Regular）仍留在成品里。现已统一重写 8/9/10 并移除 21/22，`validate.py` 把检查范围扩大到所有身份与描述字段（nameID 10/21/22），并校验中文描述含「等宽新黑体」。
 
 ## 13. Git 历史节点
 

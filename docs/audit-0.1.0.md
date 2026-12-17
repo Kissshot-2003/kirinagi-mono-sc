@@ -95,6 +95,13 @@
 - 网格与结构：57,433 字形、16,027 码位；Latin 500 / CJK 1000；`validate.py`、`test_shaping.py`、`test_browser_load.py` 三个字重全部通过。
 - 发布包已更新为包含 Regular / Medium / Bold 三个字重（`KirinagiMonoSC-0.1.0.zip`，13.6 MB）。
 
+## 10. 名称元数据清理与风格描述（2026-12-17）
+
+- 正式家族名保持「雾栀等宽 / Kirinagi Mono SC」；风格描述「等宽新黑体 / monospaced neo-grotesque sans-serif」写入 nameID 10（中英文）与 README、样张、发行包说明。
+- 清理 `rename_font.py` 此前未覆盖的基础字体身份字段：nameID 8（Manufacturer）、9（Designer）改写为 `Kirinagi (雾栀) Font Project`；nameID 10 重写为雾栀自己的中英文描述；移除 nameID 21/22（原为 `Iosevka` / `Regular` 的 WWS 名称）。
+- 版权字段（nameID 0）继续保留 Iosevka 与 Glow Sans 的完整版权与 OFL 声明；GSUB `ss01`–`ss20` 对应的 nameID 257+ 样式名属于特性名称，保留不动。
+- `validate.py` 的保留名检查从主名称字段扩展到全部身份与描述字段（1/2/3/4/6/8/9/10/16/17/18/21/22），并新增两项检查：中文描述（nameID 10, lang 0x804）必须包含「等宽新黑体」；WWS Family（nameID 21）若存在必须等于家族名。
+
 ## 8. CNIPA 商标检索与改名决定（2026-12-16）
 
 通过 Edge 登录 CNIPA 商标网上检索系统，检索日期 2026-12-16，系统数据截至 2026-12-14（官方注明仅供参考，不具有法律效力）。
