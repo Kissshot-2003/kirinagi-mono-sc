@@ -195,12 +195,13 @@ python -m http.server 8765 --bind 127.0.0.1
 
 ## 9. 许可证、商标与合规
 
-- 字体整体以 OFL 1.1 发布，全文见 `LICENSE`。
-- 拉丁来自 Iosevka：Copyright 2015-2026, Renzhi Li（Belleve Invis）。
-- 汉字来自未来荧黑：Copyright (c) 2020, Celestial Phineas；(c) 2021 Project Welai。
-- 未来荧黑上游为思源黑体（Adobe），设计者致谢见 `AUTHORS.md`。
-- 衍生字体已改名，主名称未使用任何保留字体名。
+- 字体整体以 OFL 1.1 发布，全文见 `LICENSE`；`LICENSE` 顶部列出本项目、Iosevka、Glow Sans 与上游思源黑体的版权声明，并声明保留字体名 `Kirinagi` 与 `雾栀`（OFL 1.1 条款 3）。
+- 拉丁来自 Iosevka：Copyright 2015-2026, Renzhi Li（Belleve Invis），OFL 未声明保留字体名。
+- 汉字来自未来荧黑：Copyright (c) 2020, Celestial Phineas；(c) 2021 Project Welai，OFL 未声明保留字体名。
+- 未来荧黑上游为思源黑体（Copyright 2014-2025 Adobe，with Reserved Font Name `Source`），设计者致谢见 `AUTHORS.md`；本项目主字体名未使用 `Source`。
+- 衍生字体已改名，主名称未使用任何上游保留字体名；本项目自行声明保留名 `Kirinagi` / `雾栀`。
 - 基础字体二进制不入库；发布包内附 `OFL.txt` 与 `CREDITS.md`。
+- 法律风险复核（2026-12-17）见 `docs/audit-0.1.0.md` 第 11 节：已补齐 LICENSE 版权声明与 RFN 声明，剩余最高优先级事项为 `KIRINAGI` CNIPA 检索。
 
 CNIPA 检索记录（2026-12-16，用户登录后操作）：
 

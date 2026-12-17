@@ -1,10 +1,13 @@
-Copyright (c) 2026, Kirinagi (雾栀) Font Project
+Copyright (c) 2026, Kirinagi (雾栀) Font Project, with Reserved Font Name "Kirinagi" and "雾栀".
+Based on Iosevka, Copyright 2015-2026, Renzhi Li (aka. Belleve Invis, belleve@typeof.net).
+Based on Glow Sans, Copyright (c) 2020, Celestial Phineas; (c) 2021 Project Welai.
+Glow Sans is based on Source Han Sans, Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 https://openfontlicense.org
 
-基础字体的版权声明与保留字体名见 AUTHORS.md，并在构建产物中一并保留。
+完整致谢与基础字体版本记录见 AUTHORS.md（发布包中为 CREDITS.md）；上述版权声明同时保留在字体 name 表（nameID 0）中。
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

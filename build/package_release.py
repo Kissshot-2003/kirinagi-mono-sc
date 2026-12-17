@@ -52,7 +52,8 @@ README_TEMPLATE = Template("""# 雾栀等宽 Kirinagi Mono SC $version
 ## 许可证
 
 以 SIL Open Font License 1.1 发布，可自由使用、修改、再分发。
-衍生字体不得使用基础字体的保留字体名。
+保留字体名：`Kirinagi`、`雾栀`（修改版不得在主要字体名中使用）；衍生字体也不得使用基础字体的保留字体名（如思源黑体的 `Source`）。
+基础字体的完整版权声明见 `OFL.txt` 与 `CREDITS.md`。
 """)
 
 SPECIMEN_TEMPLATE = Template("""<!DOCTYPE html>

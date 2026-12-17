@@ -74,3 +74,4 @@ pip install -r requirements.txt
 ## 许可证
 
 本项目（字体、构建脚本与文档）以 SIL Open Font License 1.1 发布，详见 [`LICENSE`](LICENSE)。
+`LICENSE` 中声明保留字体名 `Kirinagi` 与 `雾栀`：修改版不得在主要字体名中使用这两个名称（OFL 1.1 条款 3），除非获得书面许可；基础字体的版权声明与致谢见 [`AUTHORS.md`](AUTHORS.md)。
