@@ -44,6 +44,18 @@ def apply_names(
     # 清除基础字体继承的字体特定名称（256+，如 Iosevka 的 ssXX 样式名，其中引用了其他字体名）
     for name_id in {record.nameID for record in name_table.names if record.nameID >= 256}:
         name_table.removeNames(nameID=name_id)
+    # 同步清除 GSUB/GPOS 特性参数里对 256+ nameID 的引用（ttfautohint / ttx 往返会报缺失告警）
+    for table_tag in ("GSUB", "GPOS"):
+        if table_tag not in font:
+            continue
+        feature_list = getattr(font[table_tag].table, "FeatureList", None)
+        if not feature_list:
+            continue
+        for record in feature_list.FeatureRecord:
+            params = getattr(record.Feature, "FeatureParams", None)
+            name_id = getattr(params, "UINameID", None)
+            if name_id is not None and name_id >= 256:
+                record.Feature.FeatureParams = None
 
     entries = {
         1: family_en,
@@ -61,9 +73,8 @@ def apply_names(
     for name_id, value in entries.items():
         name_table.setName(value, name_id, *WINDOWS_EN)
 
-    # Mac 平台的核心名称，兼容旧软件
-    for name_id in (1, 2, 4, 5, 6):
-        name_table.setName(entries[name_id], name_id, *MAC)
+    # 现代 macOS / Windows 均读取 Windows Unicode 名称记录；
+    # 不再写入 Mac platform 1 记录（FontBakery no_mac_entries 检查要求）。
 
     # 中文界面下的本地化名称与描述
     name_table.setName(family_zh, 1, *WINDOWS_ZH)
@@ -83,13 +94,14 @@ def apply_names(
     os2 = font["OS/2"]
     os2.achVendID = names["vendorId"]
     os2.usWeightClass = weight_class
-    # fsSelection 的 REGULAR 位只用于 400；Medium（500）既非 Bold 也非 Regular
+    # 声明简体中文（936）与繁体中文（950）代码页，老式 GDI 应用与字体回退据此选用字体
+    os2.ulCodePageRange1 |= (1 << 18) | (1 << 20)
+    # 非粗体、非斜体样式（Regular/Medium）置 REGULAR 位，满足 OpenType/FontBakery 校验；
+    # 字重区分仍由 OS/2.usWeightClass = 400 / 500 / 700 承担。
     if weight_class >= 600:
         os2.fsSelection = (os2.fsSelection | FS_SELECTION_BOLD) & ~FS_SELECTION_REGULAR
-    elif weight_class == 400:
-        os2.fsSelection = (os2.fsSelection & ~FS_SELECTION_BOLD) | FS_SELECTION_REGULAR
     else:
-        os2.fsSelection = os2.fsSelection & ~(FS_SELECTION_BOLD | FS_SELECTION_REGULAR)
+        os2.fsSelection = (os2.fsSelection & ~FS_SELECTION_BOLD) | FS_SELECTION_REGULAR
 
     head = font["head"]
     if weight_class >= 600:

@@ -3,4 +3,6 @@ fonttools>=4.50
 brotli>=1.1          # woff2 导出
 otf2ttf>=0.2         # CFF → TrueType 轮廓转换
 pillow>=10           # 相似度审核与字重测量
-uharfbuzz>=0.37      # 排版与连字测试（后续阶段）
+uharfbuzz>=0.37      # 排版与连字测试
+skia-pathops>=0.8    # 汉字轮廓内缩（灰度平衡）
+ttfautohint-py>=0.6   # 合并后统一生成 TrueType hinting

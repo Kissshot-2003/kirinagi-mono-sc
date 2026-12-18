@@ -84,6 +84,10 @@ TEMPLATE = Template("""<!DOCTYPE html>
   .ruler { color: #999; }
   .box { white-space: pre; line-height: 1.25; }
   .zoom { font-size: 32px; }
+  table.confusables { border-collapse: collapse; width: 100%; max-width: 60rem; }
+  table.confusables td, table.confusables th { border: 1px solid #ddd; padding: .35rem .6rem; text-align: left; }
+  .badge { display: inline-block; min-width: 3.5rem; color: #666; font-size: .85em; }
+  .mono-sample { font-size: 13px; }
 </style>
 </head>
 <body>
@@ -100,6 +104,17 @@ $size_ladder
 <p>0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz</p>
 <p class="zoom">0O 1lI rn m — 易混字符放大检查</p>
 
+<h2>易混字符与标点对照</h2>
+<table class="confusables">
+  <tr><th>项目</th><th>10px</th><th>12px</th><th>14px</th><th>16px</th><th>32px</th></tr>
+  <tr><th>0 / O</th><td style="font-size:10px">0 O</td><td style="font-size:12px">0 O</td><td style="font-size:14px">0 O</td><td style="font-size:16px">0 O</td><td style="font-size:32px">0 O</td></tr>
+  <tr><th>1 / I / l / | / i</th><td style="font-size:10px">1 I l | i</td><td style="font-size:12px">1 I l | i</td><td style="font-size:14px">1 I l | i</td><td style="font-size:16px">1 I l | i</td><td style="font-size:32px">1 I l | i</td></tr>
+  <tr><th>rn / m</th><td style="font-size:10px">rn m</td><td style="font-size:12px">rn m</td><td style="font-size:14px">rn m</td><td style="font-size:16px">rn m</td><td style="font-size:32px">rn m</td></tr>
+  <tr><th>6 / 9 / 8</th><td style="font-size:10px">6 9 8</td><td style="font-size:12px">6 9 8</td><td style="font-size:14px">6 9 8</td><td style="font-size:16px">6 9 8</td><td style="font-size:32px">6 9 8</td></tr>
+  <tr><th>引号与括号</th><td style="font-size:10px">" ' “ ” ‘ ’ ( ) [ ] {{ }}</td><td style="font-size:12px">" ' “ ” ‘ ’ ( ) [ ] {{ }}</td><td style="font-size:14px">" ' “ ” ‘ ’ ( ) [ ] {{ }}</td><td style="font-size:16px">" ' “ ” ‘ ’ ( ) [ ] {{ }}</td><td style="font-size:32px">" ' “ ” ‘ ’ ( ) [ ] {{ }}</td></tr>
+  <tr><th>常用注释字</th><td style="font-size:10px">的是中可以注释行函数</td><td style="font-size:12px">的是中可以注释行函数</td><td style="font-size:14px">的是中可以注释行函数</td><td style="font-size:16px">的是中可以注释行函数</td><td style="font-size:32px">的是中可以注释行函数</td></tr>
+</table>
+
 <h2>汉字</h2>
 <p>雾里看花，栀子在夜里开花。编程字体的汉字必须与拉丁字符严格对齐。</p>
 <p style="font-weight:500">中等字重：雾栀等宽新黑编程字体，终端对齐测试。The quick brown fox 0123456789</p>
@@ -114,6 +129,21 @@ $size_ladder
     }
     println!("合计 = {total}");  // 注释里的中文
 }</pre>
+<pre>use std::collections::HashMap;
+
+fn count_words(text: &amp;str) -&gt; HashMap&lt;&amp;str, usize&gt; {
+    let mut counts = HashMap::new();
+    for word in text.split_whitespace() {
+        *counts.entry(word).or_insert(0) += 1; // 统计词频：雾栀等宽新黑
+    }
+    counts
+}
+
+fn main() {
+    let sample = "The quick brown fox jumps over the lazy dog. 0123456789";
+    let stats = count_words(sample);
+    println!("0O 1Il|i rn m -> {{stats:?}}"); // 易混字符与中文混排
+}</pre>
 
 <h2>对齐标尺（每 10 列一个刻度）</h2>
 <pre class="ruler">0123456789|0123456789|0123456789|0123456789|0123456789|</pre>
@@ -123,6 +153,11 @@ $size_ladder
 
 <h2>框线连续性</h2>
 <div class="box">$box</div>
+<div class="box">┏━━━━━━━━━┳━━━━━━━━━┓ ╔═════════╦═════════╗</div>
+<div class="box">┃ 浅/粗/双┃ 是中可以┃ ║中文对齐 ║ 雾栀等宽║</div>
+<div class="box">┣━━━━━━━━━╋━━━━━━━━━┫ ╠═════════╬═════════╣</div>
+<div class="box">┃ 的是可以┃ 注释行数┃ ║ 1Il|i   ║ 0O rn m ║</div>
+<div class="box">┗━━━━━━━━━┻━━━━━━━━━┛ ╚═════════╩═════════╝</div>
 
 <h2>标点</h2>
 <p>全角：，。！？；：「」『』（）【】《》〈〉—…·</p>

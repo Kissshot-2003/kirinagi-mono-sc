@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 SOURCES_DIR = ROOT / "sources"
 LATIN_DIR = SOURCES_DIR / "latin"
-CJK_DIR = SOURCES_DIR / "cjk"
+CJK_DIR = SOURCES_DIR / "cjk-glow"
 DIST_DIR = ROOT / "dist"
 TESTS_DIR = ROOT / "tests"
 

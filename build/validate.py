@@ -8,10 +8,12 @@
 from __future__ import annotations
 
 import argparse
+import statistics
 import sys
 import unicodedata
 from pathlib import Path
 
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
 from common import DIST_DIR, load_metrics, load_names
@@ -148,6 +150,294 @@ def check_glyf_flags(font: TTFont) -> list[str]:
     return errors
 
 
+def is_ignored_mark(codepoint: int) -> bool:
+    return unicodedata.category(chr(codepoint)).startswith("M")
+
+
+def check_glyph_bounds(font: TTFont, metrics: dict) -> list[str]:
+    """汉字、全角标点、框线与方块元素不得越出各自墨迹格。"""
+    errors: list[str] = []
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    hhea = font["hhea"]
+    cmap = font.getBestCmap() or {}
+
+    for codepoint, name in sorted(cmap.items()):
+        if is_ignored_mark(codepoint):
+            continue
+        in_scope = (
+            in_ranges(codepoint, CJK_RANGES)
+            or in_ranges(codepoint, FULLWIDTH_RANGES)
+            or 0x2500 <= codepoint <= 0x259F
+        )
+        if not in_scope:
+            continue
+        glyph = glyf[name]
+        if glyph.numberOfContours == 0:
+            continue
+        advance = hmtx[name][0]
+        if glyph.xMin < 0 or glyph.xMax > advance:
+            errors.append(
+                f"U+{codepoint:04X} 横向越出 {advance} 墨迹格：x={glyph.xMin}..{glyph.xMax}"
+            )
+        if glyph.yMin < hhea.descent or glyph.yMax > hhea.ascent:
+            errors.append(
+                f"U+{codepoint:04X} 纵向越出行框 {hhea.descent}..{hhea.ascent}："
+                f"y={glyph.yMin}..{glyph.yMax}"
+            )
+        if len(errors) >= MAX_REPORTED_WIDTH_ERRORS:
+            break
+    return errors
+
+
+def check_cjk_centers(font: TTFont, tolerance: float = 1.0) -> list[str]:
+    """8105 个通用规范汉字的包围盒中心均值必须回到 (500, 375)。"""
+    errors: list[str] = []
+    glyf = font["glyf"]
+    cmap = font.getBestCmap() or {}
+    centers_x: list[float] = []
+    centers_y: list[float] = []
+    for codepoint, name in cmap.items():
+        if not in_ranges(codepoint, CJK_RANGES):
+            continue
+        glyph = glyf[name]
+        if glyph.numberOfContours <= 0:
+            continue
+        centers_x.append((glyph.xMin + glyph.xMax) / 2)
+        centers_y.append((glyph.yMin + glyph.yMax) / 2)
+    if not centers_x:
+        return ["字体中没有汉字，无法校验居中"]
+    mean_x = statistics.mean(centers_x)
+    mean_y = statistics.mean(centers_y)
+    if abs(mean_x - 500) > tolerance:
+        errors.append(f"汉字中心均值 x={mean_x:.2f}，偏离网格中心 500 超过 ±{tolerance}")
+    if abs(mean_y - 375) > tolerance:
+        errors.append(f"汉字中心均值 y={mean_y:.2f}，偏离网格中心 375 超过 ±{tolerance}")
+    print(
+        f"  汉字居中：x={mean_x:.2f}（σ={statistics.pstdev(centers_x):.1f}），"
+        f"y={mean_y:.2f}（σ={statistics.pstdev(centers_y):.1f}）"
+    )
+    return errors
+
+
+def check_box_metrics(font: TTFont, metrics: dict, style: str) -> list[str]:
+    """框线规范：浅/粗/双线厚度统一，四角圆弧与对角线不越界。"""
+    errors: list[str] = []
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    cmap = font.getBestCmap() or {}
+    box = metrics["box"]
+    try:
+        light = float(box["lightThickness"][style])
+        heavy = float(box["heavyThickness"][style])
+    except KeyError:
+        return [f"metrics.json 缺少字重 {style!r} 的框线厚度配置"]
+    gap = float(box["doubleGap"])
+    cx, cy = float(box.get("centerX", 250)), float(box.get("centerY", 375))
+    x0, x1, y0, y1 = 0.0, 500.0, -250.0, 1000.0
+
+    def bbox(codepoint: int):
+        name = cmap.get(codepoint)
+        if not name:
+            return None
+        glyph = glyf[name]
+        if glyph.numberOfContours == 0:
+            return None
+        return (glyph.xMin, glyph.yMin, glyph.xMax, glyph.yMax, hmtx[name][0], glyph.numberOfContours)
+
+    def expect(codepoint: int, expected: tuple, label: str) -> None:
+        actual = bbox(codepoint)
+        if actual is None:
+            errors.append(f"缺少框线字符 U+{codepoint:04X}（{label}）")
+            return
+        got = actual[:4]
+        if tuple(round(value, 2) for value in got) != tuple(round(value, 2) for value in expected):
+            errors.append(f"{label} U+{codepoint:04X} bbox={got}，应为 {expected}")
+        if actual[4] != 500:
+            errors.append(f"{label} U+{codepoint:04X} 步进 {actual[4]}，应为 500")
+
+    expect(0x2500, (x0, cy - light / 2, x1, cy + light / 2), "浅横线")
+    expect(0x2502, (cx - light / 2, y0, cx + light / 2, y1), "浅竖线")
+    expect(0x2501, (x0, cy - heavy / 2, x1, cy + heavy / 2), "粗横线")
+    expect(0x2503, (cx - heavy / 2, y0, cx + heavy / 2, y1), "粗竖线")
+    expect(0x2550, (x0, cy - gap / 2 - light, x1, cy + gap / 2 + light), "双横线")
+    expect(0x2551, (cx - gap / 2 - light, y0, cx + gap / 2 + light, y1), "双竖线")
+    expect(0x256D, (cx - light / 2, y0, x1, cy + light / 2), "圆弧 ╭")
+    expect(0x256E, (x0, y0, cx + light / 2, cy + light / 2), "圆弧 ╮")
+    expect(0x256F, (x0, cy - light / 2, cx + light / 2, y1), "圆弧 ╯")
+    expect(0x2570, (cx - light / 2, cy - light / 2, x1, y1), "圆弧 ╰")
+    for codepoint in (0x2571, 0x2572, 0x2573):
+        expect(codepoint, (x0, y0, x1, y1), "对角线")
+
+    missing: list[int] = []
+    for codepoint in range(0x2500, 0x2580):
+        name = cmap.get(codepoint)
+        if not name:
+            missing.append(codepoint)
+            continue
+        glyph = glyf[name]
+        if glyph.numberOfContours <= 0:
+            missing.append(codepoint)
+            continue
+        if hmtx[name][0] != 500:
+            errors.append(f"框线 U+{codepoint:04X} 步进 {hmtx[name][0]}，应为 500")
+        if glyph.xMin < x0 or glyph.xMax > x1 or glyph.yMin < y0 or glyph.yMax > y1:
+            errors.append(
+                f"框线 U+{codepoint:04X} 越出单元格：({glyph.xMin},{glyph.yMin},{glyph.xMax},{glyph.yMax})"
+            )
+        if len(errors) >= MAX_REPORTED_WIDTH_ERRORS:
+            break
+    if missing:
+        errors.append("缺少框线字形：" + " ".join(f"U+{cp:04X}" for cp in missing[:10]))
+    return errors
+
+
+def check_punctuation_alignment(font: TTFont) -> list[str]:
+    """引号高低对齐、括号垂直居中一致、数字高度分层统一。"""
+    errors: list[str] = []
+    glyf = font["glyf"]
+    cmap = font.getBestCmap() or {}
+
+    def bounds(char: str):
+        name = cmap.get(ord(char))
+        if not name:
+            return None
+        glyph = glyf[name]
+        if glyph.numberOfContours <= 0:
+            return None
+        return glyph.xMin, glyph.yMin, glyph.xMax, glyph.yMax
+
+    quotes = "\"'\u2018\u2019\u201c\u201d"
+    for char in quotes:
+        box = bounds(char)
+        if box is None:
+            errors.append(f"缺少引号 {char!r}")
+        elif (box[1], box[3]) != (434, 793):
+            errors.append(f"引号 {char!r} 垂直范围 y={box[1]}..{box[3]}，应统一为 434..793")
+
+    centers: dict[str, float] = {}
+    for char in "()[]{}":
+        box = bounds(char)
+        if box is None:
+            errors.append(f"缺少括号 {char!r}")
+            continue
+        centers[char] = (box[1] + box[3]) / 2
+    if centers and (max(centers.values()) - min(centers.values()) > 0.5):
+        errors.append(f"括号垂直中心不统一：{centers}")
+    for left, right in (("(", ")"), ("[", "]"), ("{", "}")):
+        a, b = bounds(left), bounds(right)
+        if a and b and (a[1], a[3]) != (b[1], b[3]):
+            errors.append(f"括号对 {left}{right} 垂直范围不一致：{a[1]}..{a[3]} vs {b[1]}..{b[3]}")
+
+    for digit in "0123456789":
+        box = bounds(digit)
+        if box is None:
+            errors.append(f"缺少数字 {digit}")
+            continue
+        name = cmap[ord(digit)]
+        if font["hmtx"][name][0] != 500:
+            errors.append(f"数字 {digit} 步进 {font['hmtx'][name][0]}，应为 500")
+        if box[1] not in (-8, 0) or box[3] not in (735, 743):
+            errors.append(f"数字 {digit} 高度层不一致：y={box[1]}..{box[3]}（应为 -8/0..735/743）")
+    six, nine = bounds("6"), bounds("9")
+    if six and nine and (six[0], six[2]) != (nine[0], nine[2]):
+        errors.append(f"数字 6/9 水平范围不对称：6={six[0]}..{six[2]}，9={nine[0]}..{nine[2]}")
+    return errors
+
+
+def glyph_signature(font: TTFont, glyph_name: str):
+    glyph_set = font.getGlyphSet()
+    recording = DecomposingRecordingPen(glyph_set)
+    glyph_set[glyph_name].draw(recording)
+    points = []
+    for operator, args in recording.value:
+        if operator in ("moveTo", "lineTo"):
+            points.append((operator, (round(args[0][0], 1), round(args[0][1], 1))))
+        elif operator in ("qCurveTo", "curveTo"):
+            flat = []
+            for point in args:
+                flat.append(None if point is None else (round(point[0], 1), round(point[1], 1)))
+            points.append((operator, tuple(flat)))
+        else:
+            points.append((operator, ()))
+    return tuple(points)
+
+
+def check_confusables(font: TTFont) -> list[str]:
+    """易混字符必须有不同轮廓：0/O、1/I/l/i、点/句号。"""
+    errors: list[str] = []
+    cmap = font.getBestCmap() or {}
+    groups = [("0", "O"), ("1", "I", "l", "i"), (".", "。")]
+    for group in groups:
+        signatures = {}
+        for char in group:
+            name = cmap.get(ord(char))
+            if not name:
+                errors.append(f"缺少易混检查字符 {char!r}")
+                continue
+            signature = glyph_signature(font, name)
+            signatures.setdefault(signature, []).append(char)
+        for chars in signatures.values():
+            if len(chars) > 1:
+                errors.append(f"易混字符轮廓相同：{' / '.join(chars)}")
+    return errors
+
+
+def check_hinting(font: TTFont) -> list[str]:
+    """ttfautohint 后必须存在提示表，且汉字/ASCII/框线提示覆盖充分。"""
+    errors: list[str] = []
+    missing_tables = [tag for tag in ("fpgm", "prep", "cvt ", "gasp") if tag not in font]
+    if missing_tables:
+        return [f"缺少 TrueType hinting 表：{missing_tables}"]
+
+    glyf = font["glyf"]
+    cmap = font.getBestCmap() or {}
+
+    def bytecode(name: str) -> bytes:
+        glyph = glyf[name]
+        if glyph.numberOfContours <= 0:
+            return b""
+        program = getattr(glyph, "program", None)
+        if program is None:
+            return b""
+        if hasattr(program, "getBytecode"):
+            return program.getBytecode()
+        return getattr(program, "bytecode", b"")
+
+    counts = {"cjk": [0, 0], "ascii": [0, 0], "box": [0, 0]}
+    for codepoint, name in cmap.items():
+        kind = None
+        if in_ranges(codepoint, CJK_RANGES):
+            kind = "cjk"
+        elif 0x21 <= codepoint <= 0x7E:
+            kind = "ascii"
+        elif 0x2500 <= codepoint <= 0x257F:
+            kind = "box"
+        if kind is None:
+            continue
+        code = bytecode(name)
+        if not code:
+            # 只有空字形可以没有指令；非空字形计入 hint 覆盖分母
+            if glyf[name].numberOfContours == 0:
+                continue
+        counts[kind][0] += 1
+        if code:
+            counts[kind][1] += 1
+
+    cjk, ascii_count, box = counts["cjk"], counts["ascii"], counts["box"]
+    if cjk[0] and cjk[1] / cjk[0] < 0.97:
+        errors.append(f"汉字 hinting 覆盖率过低：{cjk[1]}/{cjk[0]}")
+    if ascii_count[0] and ascii_count[1] / ascii_count[0] < 0.95:
+        errors.append(f"ASCII hinting 覆盖率过低：{ascii_count[1]}/{ascii_count[0]}")
+    if box[0] and box[1] < box[0]:
+        errors.append(f"框线 hinting 未全覆盖：{box[1]}/{box[0]}")
+    print(
+        f"  Hinting：CJK {cjk[1]}/{cjk[0]}，ASCII {ascii_count[1]}/{ascii_count[0]}，"
+        f"框线 {box[1]}/{box[0]}"
+    )
+    return errors
+
+
 def check_names(font: TTFont, names: dict) -> list[str]:
     errors: list[str] = []
     name_table = font["name"]
@@ -196,6 +486,19 @@ def check_names(font: TTFont, names: dict) -> list[str]:
     return errors
 
 
+def check_metadata(font: TTFont) -> list[str]:
+    """等宽标志与中文代码页声明：终端与老式 GDI 应用依赖这些字段。"""
+    errors: list[str] = []
+    fixed = font["post"].isFixedPitch
+    if fixed != 1:
+        errors.append(f"post.isFixedPitch = {fixed}，等宽字体应为 1")
+    os2 = font["OS/2"]
+    for bit, label in ((18, "936 简体中文"), (20, "950 繁体中文")):
+        if not os2.ulCodePageRange1 & (1 << bit):
+            errors.append(f"OS/2 ulCodePageRange1 未声明 {label}代码页")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="检查字体度量、命名与网格对齐")
     parser.add_argument("font", nargs="?", type=Path, help="字体文件（默认取 dist/ 下第一个）")
@@ -217,6 +520,7 @@ def main() -> int:
     print(f"  字形数：{len(font.getGlyphOrder())}")
     print(f"  码位数：{len(font.getBestCmap() or {})}")
 
+    style = font["name"].getDebugName(2) or "Regular"
     errors: list[str] = []
     if font["head"].unitsPerEm != metrics["unitsPerEm"]:
         errors.append(
@@ -224,9 +528,16 @@ def main() -> int:
         )
     errors += check_widths(font, metrics)
     errors += check_box_drawing(font)
+    errors += check_box_metrics(font, metrics, style)
+    errors += check_glyph_bounds(font, metrics)
     errors += check_cjk_centering(font)
+    errors += check_cjk_centers(font)
+    errors += check_punctuation_alignment(font)
+    errors += check_confusables(font)
+    errors += check_hinting(font)
     errors += check_glyf_flags(font)
     errors += check_names(font, names)
+    errors += check_metadata(font)
 
     if errors:
         print(f"\n发现 {len(errors)} 个问题：")
