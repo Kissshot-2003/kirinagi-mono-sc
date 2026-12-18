@@ -55,6 +55,8 @@ def download(url: str, destination: Path) -> None:
                 last_report = downloaded
                 if total:
                     print(f"  {downloaded / 1048576:.0f}/{total / 1048576:.0f} MB")
+        if total and downloaded != total:
+            raise RuntimeError(f"下载不完整：{downloaded}/{total} 字节，请检查网络后重试")
         print(f"  完成：{downloaded / 1048576:.1f} MB")
 
 

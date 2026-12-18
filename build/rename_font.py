@@ -94,6 +94,8 @@ def apply_names(
     os2 = font["OS/2"]
     os2.achVendID = names["vendorId"]
     os2.usWeightClass = weight_class
+    # 声明简体中文（936）与繁体中文（950）代码页，老式 GDI 应用与字体回退据此选用字体
+    os2.ulCodePageRange1 |= (1 << 18) | (1 << 20)
     # 非粗体、非斜体样式（Regular/Medium）置 REGULAR 位，满足 OpenType/FontBakery 校验；
     # 字重区分仍由 OS/2.usWeightClass = 400 / 500 / 700 承担。
     if weight_class >= 600:

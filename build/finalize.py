@@ -28,6 +28,7 @@ def main() -> None:
 
     font = TTFont(args.font)
     post = font["post"]
+    post.isFixedPitch = 1
     if post.formatType != 3.0:
         post.formatType = 3.0
         post.extraNames = []

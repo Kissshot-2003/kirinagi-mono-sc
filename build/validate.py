@@ -486,6 +486,19 @@ def check_names(font: TTFont, names: dict) -> list[str]:
     return errors
 
 
+def check_metadata(font: TTFont) -> list[str]:
+    """等宽标志与中文代码页声明：终端与老式 GDI 应用依赖这些字段。"""
+    errors: list[str] = []
+    fixed = font["post"].isFixedPitch
+    if fixed != 1:
+        errors.append(f"post.isFixedPitch = {fixed}，等宽字体应为 1")
+    os2 = font["OS/2"]
+    for bit, label in ((18, "936 简体中文"), (20, "950 繁体中文")):
+        if not os2.ulCodePageRange1 & (1 << bit):
+            errors.append(f"OS/2 ulCodePageRange1 未声明 {label}代码页")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="检查字体度量、命名与网格对齐")
     parser.add_argument("font", nargs="?", type=Path, help="字体文件（默认取 dist/ 下第一个）")
@@ -524,6 +537,7 @@ def main() -> int:
     errors += check_hinting(font)
     errors += check_glyf_flags(font)
     errors += check_names(font, names)
+    errors += check_metadata(font)
 
     if errors:
         print(f"\n发现 {len(errors)} 个问题：")
